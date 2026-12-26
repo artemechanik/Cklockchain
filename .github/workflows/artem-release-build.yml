@@ -2,12 +2,12 @@ name: Artem release build
 
 on:
   workflow_dispatch:
-    push:
-  branches:
-    - main
-  paths-ignore:
-    - ".github/workflows/**"
-    - "**/*.md"
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - ".github/workflows/**"
+      - "**/*.md"
 permissions:
   contents: read
 
