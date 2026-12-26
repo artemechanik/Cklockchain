@@ -115,7 +115,7 @@ android {
         )
     }
 
-    namespace = project.property("APP_ID").toString()
+    namespace = "org.fossify.clock" // keep the upstream namespace; APP_ID is only the applicationId
 
     lint {
         checkReleaseBuilds = false
