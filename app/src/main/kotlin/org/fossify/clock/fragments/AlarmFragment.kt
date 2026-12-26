@@ -125,6 +125,13 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
     // Long-press a shift button to choose the first alarm time; the rest follow.
     private fun pickShiftChainStart(shift: Int) {
         val start = shiftChainStart(shift)
+        val oldTimes = shiftChainTimes(shift).toSet()
+        val chain = requireContext().dbHelper.getAlarms().filter {
+            it.label == "Cklockchain · ланцюг" ||
+                it.label.matches(Regex("Cklockchain · [123] зміна"))
+        }
+        val wasActive = chain.size >= 6 && chain.all { it.isEnabled } &&
+            chain.map { it.timeInMinutes }.toSet() == oldTimes
         TimePickerDialog(
             requireContext(),
             { _, hourOfDay, minute ->
@@ -132,7 +139,12 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
                 starts[shift - 1] = hourOfDay * 60 + minute
                 requireContext().config.shiftChainStartMinutes = starts
                 updateShiftChainButtonTexts()
-                setupAlarms()
+                if (wasActive) {
+                    // Move the live chain to the new times right away.
+                    enableShiftChain(shift, forceEnable = true)
+                } else {
+                    setupAlarms()
+                }
                 activity?.toast(
                     getString(
                         org.fossify.clock.R.string.shift_chain_start_saved,
@@ -147,7 +159,7 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
         ).show()
     }
 
-    private fun enableShiftChain(shift: Int) {
+    private fun enableShiftChain(shift: Int, forceEnable: Boolean = false) {
         val safeActivity = activity as? SimpleActivity ?: return
         safeActivity.handleFullScreenNotificationsPermission { granted ->
             if (!granted) {
@@ -179,7 +191,7 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
                 chosen.all { it.isEnabled } &&
                 chosen.map { it.timeInMinutes }.toSet() == times.toSet()
 
-            if (isActive) {
+            if (isActive && !forceEnable) {
                 chosen.forEach { alarm ->
                     alarm.isEnabled = false
                     alarm.label = label
@@ -255,8 +267,12 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
         val buttons = listOf(binding.shiftChain1, binding.shiftChain2, binding.shiftChain3)
         buttons.forEachIndexed { index, button ->
             val active = index + 1 == activeShift
-            button.isSelected = active
-            button.alpha = if (activeShift == null || active) 1f else 0.45f
+            button.isSelected = false
+            button.alpha = when {
+                active -> 1f
+                activeShift == null -> 0.6f
+                else -> 0.4f
+            }
             button.setTypeface(null, if (active) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL)
         }
     }
