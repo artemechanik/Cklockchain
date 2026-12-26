@@ -21,6 +21,7 @@ import org.fossify.clock.extensions.firstDayOrder
 import org.fossify.clock.extensions.handleFullScreenNotificationsPermission
 import org.fossify.clock.extensions.updateWidgets
 import org.fossify.clock.helpers.DEFAULT_ALARM_MINUTES
+import org.fossify.clock.helpers.ShiftChainAuto
 import org.fossify.clock.helpers.SORT_BY_ALARM_TIME
 import org.fossify.clock.helpers.SORT_BY_DATE_AND_TIME
 import org.fossify.clock.helpers.TODAY_BIT
@@ -70,6 +71,7 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
 
     override fun onResume() {
         super.onResume()
+        ShiftChainAuto.catchUpIfMissed(requireContext())
         setupViews()
     }
 
@@ -84,13 +86,19 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
             requireContext().updateTextColors(alarmFragment)
             listOf(shiftChain1, shiftChain2, shiftChain3).forEachIndexed { index, button ->
                 val shift = index + 1
-                button.setOnClickListener { enableShiftChain(shift) }
+                button.setOnClickListener {
+                    // Manual decision for tomorrow wins over the evening auto check.
+                    requireContext().config.shiftChainManualDate =
+                        ShiftChainAuto.tomorrow().toString()
+                    enableShiftChain(shift)
+                }
                 button.setOnLongClickListener {
                     pickShiftChainStart(shift)
                     true
                 }
             }
             updateShiftChainButtonTexts()
+            setupShiftChainAuto()
             alarmFab.setOnClickListener {
                 val newAlarm = root.context.createNewAlarm(DEFAULT_ALARM_MINUTES, 0)
                 newAlarm.isEnabled = true
@@ -102,6 +110,37 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
         setupAlarms()
     }
 
+
+
+    private fun setupShiftChainAuto() {
+        val context = requireContext()
+        val tomorrowShift = ShiftChainAuto.shiftFor(context, ShiftChainAuto.tomorrow())
+        binding.shiftChainTomorrow.text = if (tomorrowShift == null) {
+            getString(org.fossify.clock.R.string.shift_chain_tomorrow_off)
+        } else {
+            getString(org.fossify.clock.R.string.shift_chain_tomorrow_shift, tomorrowShift)
+        }
+        binding.shiftChainSkip.visibility =
+            if (tomorrowShift == null) android.view.View.GONE else android.view.View.VISIBLE
+        binding.shiftChainAutoToggle.setOnCheckedChangeListener(null)
+        binding.shiftChainAutoToggle.isChecked = context.config.shiftChainAutoEnabled
+        binding.shiftChainAutoToggle.setOnCheckedChangeListener { _, isChecked ->
+            context.config.shiftChainAutoEnabled = isChecked
+            if (isChecked) {
+                ShiftChainAuto.scheduleDailyCheck(context)
+                if (java.time.LocalTime.now().hour >= 21) {
+                    ShiftChainAuto.applyForTomorrow(context)
+                    setupAlarms()
+                }
+            }
+        }
+        binding.shiftChainSkip.setOnClickListener {
+            context.config.shiftChainSkipDate = ShiftChainAuto.tomorrow().toString()
+            ShiftChainAuto.setChain(context, null)
+            setupAlarms()
+            activity?.toast(org.fossify.clock.R.string.shift_chain_skipped)
+        }
+    }
 
     // Chain shape: six alarms at +0/+5/+10/+20/+30/+40 minutes from the first one.
     private val shiftChainOffsets = listOf(0, 5, 10, 20, 30, 40)

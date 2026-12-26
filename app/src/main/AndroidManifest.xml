@@ -168,6 +168,8 @@
 
         <receiver android:name=".receivers.AlarmReceiver" />
 
+        <receiver android:name=".receivers.ShiftChainReceiver" />
+
         <receiver android:name=".receivers.HideTimerReceiver" />
 
         <receiver android:name=".receivers.StopAlarmReceiver" />

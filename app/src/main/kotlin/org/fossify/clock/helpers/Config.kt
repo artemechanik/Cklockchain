@@ -156,6 +156,24 @@ class Config(context: Context) : BaseConfig(context) {
             putString(SHIFT_CHAIN_START_MINUTES, value.joinToString(","))
         }
 
+    var shiftChainAutoEnabled: Boolean
+        get() = prefs.getBoolean(SHIFT_CHAIN_AUTO_ENABLED, false)
+        set(value) = prefs.edit { putBoolean(SHIFT_CHAIN_AUTO_ENABLED, value) }
+
+    /** Date (yyyy-MM-dd) the user decided manually; auto check skips it. */
+    var shiftChainManualDate: String
+        get() = prefs.getString(SHIFT_CHAIN_MANUAL_DATE, "")!!
+        set(value) = prefs.edit { putString(SHIFT_CHAIN_MANUAL_DATE, value) }
+
+    /** Date (yyyy-MM-dd) to skip even though the schedule has a shift. */
+    var shiftChainSkipDate: String
+        get() = prefs.getString(SHIFT_CHAIN_SKIP_DATE, "")!!
+        set(value) = prefs.edit { putString(SHIFT_CHAIN_SKIP_DATE, value) }
+
+    var shiftChainLastAutoCheck: String
+        get() = prefs.getString(SHIFT_CHAIN_LAST_AUTO_CHECK, "")!!
+        set(value) = prefs.edit { putString(SHIFT_CHAIN_LAST_AUTO_CHECK, value) }
+
     @Deprecated("Remove this method in future releases")
     var migrateFirstDayOfWeek: Boolean
         get() = prefs.getBoolean(MIGRATE_FIRST_DAY_OF_WEEK, true)

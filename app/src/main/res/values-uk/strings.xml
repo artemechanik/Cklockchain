@@ -61,4 +61,9 @@
     <string name="shift_chain_enabled">Ланцюг увімкнено: %1$d зміна, %2$s–%3$s</string>
     <string name="shift_chain_disabled">Ланцюг вимкнено: %1$d зміна</string>
     <string name="shift_chain_start_saved">Ланцюг %1$d зміни тепер починається о %2$s</string>
+    <string name="shift_chain_auto">Автоланцюг за графіком</string>
+    <string name="shift_chain_tomorrow_shift">Завтра: %1$d зміна</string>
+    <string name="shift_chain_tomorrow_off">Завтра: вихідний</string>
+    <string name="shift_chain_skip_tomorrow">Пропустити завтра</string>
+    <string name="shift_chain_skipped">Завтра пропущено</string>
 </resources>

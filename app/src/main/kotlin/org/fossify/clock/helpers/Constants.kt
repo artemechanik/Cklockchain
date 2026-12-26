@@ -42,6 +42,10 @@ const val DATA_EXPORT_EXTENSION = ".json"
 const val LAST_DATA_EXPORT_PATH = "last_alarms_export_path"
 const val MIGRATE_FIRST_DAY_OF_WEEK = "migrate_first_day_of_week"
 const val SHIFT_CHAIN_START_MINUTES = "shift_chain_start_minutes"
+const val SHIFT_CHAIN_AUTO_ENABLED = "shift_chain_auto_enabled"
+const val SHIFT_CHAIN_MANUAL_DATE = "shift_chain_manual_date"
+const val SHIFT_CHAIN_SKIP_DATE = "shift_chain_skip_date"
+const val SHIFT_CHAIN_LAST_AUTO_CHECK = "shift_chain_last_auto_check"
 
 const val TABS_COUNT = 4
 const val EDITED_TIME_ZONE_SEPARATOR = ":"

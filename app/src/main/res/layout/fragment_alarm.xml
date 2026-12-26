@@ -44,11 +44,42 @@
                 android:text="@string/shift_chain_3" />
         </LinearLayout>
 
+
+        <LinearLayout
+            android:id="@+id/shift_chain_auto_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/shift_chain_buttons"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/activity_margin"
+            android:paddingEnd="@dimen/activity_margin">
+
+            <Switch
+                android:id="@+id/shift_chain_auto_toggle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/shift_chain_auto" />
+
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/shift_chain_tomorrow"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/small_margin"
+                android:layout_weight="1" />
+
+            <Button
+                android:id="@+id/shift_chain_skip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/shift_chain_skip_tomorrow" />
+        </LinearLayout>
+
         <org.fossify.commons.views.MyRecyclerView
             android:id="@+id/alarms_list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_below="@id/shift_chain_buttons"
+            android:layout_below="@id/shift_chain_auto_row"
             android:clipToPadding="false"
             android:overScrollMode="ifContentScrolls"
             android:paddingBottom="@dimen/fab_list_bottom_padding"
