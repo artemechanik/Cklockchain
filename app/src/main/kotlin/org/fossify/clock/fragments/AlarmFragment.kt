@@ -103,44 +103,88 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
             }
 
             val context = requireContext()
-            val label = "Cklockchain · $shift зміна"
+            val label = "Cklockchain · ланцюг"
+            val minutes = listOf(10, 15, 20, 30, 40, 50)
             val dayBit = if (hour * 60 + 10 > getCurrentDayMinutes()) TODAY_BIT else TOMORROW_BIT
-            val existingAlarms = context.dbHelper.getAlarms()
 
-            listOf(10, 15, 20, 30, 40, 50).forEach { minute ->
+            // One chain of six alarms total: the shift buttons only move its hour.
+            // Old per-shift labels are adopted so earlier chains merge into this one.
+            val chainAlarms = context.dbHelper.getAlarms().filter {
+                it.label == label || it.label.matches(Regex("Cklockchain · [123] зміна"))
+            }
+            val chosen = minutes.mapNotNull { minute ->
+                chainAlarms.filter { it.timeInMinutes % 60 == minute }
+                    .sortedWith(compareByDescending<org.fossify.clock.models.Alarm> { it.isEnabled }
+                        .thenBy { it.id })
+                    .firstOrNull()
+            }
+            val extras = chainAlarms.filter { alarm -> chosen.none { it.id == alarm.id } }
+            if (extras.isNotEmpty()) {
+                context.dbHelper.deleteAlarms(ArrayList(extras))
+            }
+
+            val isActive = chosen.size == minutes.size &&
+                chosen.all { it.isEnabled && it.timeInMinutes / 60 == hour }
+
+            if (isActive) {
+                chosen.forEach { alarm ->
+                    alarm.isEnabled = false
+                    alarm.label = label
+                    context.dbHelper.updateAlarm(alarm)
+                    safeActivity.cancelAlarmClock(alarm)
+                }
+                context.updateWidgets()
+                (safeActivity as? MainActivity)?.updateClockTabAlarm()
+                setupAlarms()
+                safeActivity.toast(
+                    getString(org.fossify.clock.R.string.shift_chain_disabled, shift)
+                )
+                return@handleFullScreenNotificationsPermission
+            }
+
+            var saved = 0
+            minutes.forEach { minute ->
                 val timeInMinutes = hour * 60 + minute
-                val alarm = existingAlarms.firstOrNull {
-                    it.label == label && it.timeInMinutes == timeInMinutes
-                } ?: context.createNewAlarm(timeInMinutes, dayBit)
+                val alarm = chosen.firstOrNull { it.timeInMinutes % 60 == minute }
+                    ?: context.createNewAlarm(timeInMinutes, dayBit)
 
+                alarm.timeInMinutes = timeInMinutes
                 alarm.days = dayBit
                 alarm.isEnabled = true
                 alarm.oneShot = false
                 alarm.label = label
 
-                if (alarm.id == 0) {
+                val ok = if (alarm.id == 0) {
                     alarm.id = context.dbHelper.insertAlarm(alarm)
+                    alarm.id != -1
                 } else {
                     context.dbHelper.updateAlarm(alarm)
                 }
 
-                (safeActivity as? MainActivity)?.alarmController?.scheduleNextOccurrence(
-                    alarm = alarm,
-                    showToasts = false
-                )
+                if (ok) {
+                    saved++
+                    (safeActivity as? MainActivity)?.alarmController?.scheduleNextOccurrence(
+                        alarm = alarm,
+                        showToasts = false
+                    )
+                }
             }
 
             context.updateWidgets()
             (safeActivity as? MainActivity)?.updateClockTabAlarm()
             setupAlarms()
-            safeActivity.toast(
-                getString(
-                    org.fossify.clock.R.string.shift_chain_enabled,
-                    shift,
-                    String.format("%02d:10", hour),
-                    String.format("%02d:50", hour)
+            if (saved == minutes.size) {
+                safeActivity.toast(
+                    getString(
+                        org.fossify.clock.R.string.shift_chain_enabled,
+                        shift,
+                        String.format("%02d:10", hour),
+                        String.format("%02d:50", hour)
+                    )
                 )
-            )
+            } else {
+                safeActivity.toast(org.fossify.commons.R.string.unknown_error_occurred)
+            }
         }
     }
 

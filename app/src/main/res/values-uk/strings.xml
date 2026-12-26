@@ -59,4 +59,5 @@
     <string name="shift_chain_2">2 зміна · 11:10</string>
     <string name="shift_chain_3">3 зміна · 19:10</string>
     <string name="shift_chain_enabled">Ланцюг увімкнено: %1$d зміна, %2$s–%3$s</string>
+    <string name="shift_chain_disabled">Ланцюг вимкнено: %1$d зміна</string>
 </resources>
