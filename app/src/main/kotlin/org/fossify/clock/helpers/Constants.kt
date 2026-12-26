@@ -71,8 +71,8 @@ const val TAB_CLOCK = 1
 const val TAB_ALARM = 2
 const val TAB_STOPWATCH = 4
 const val TAB_TIMER = 8
-const val TAB_CLOCK_INDEX = 0
-const val TAB_ALARM_INDEX = 1
+const val TAB_CLOCK_INDEX = 1
+const val TAB_ALARM_INDEX = 0
 const val TAB_STOPWATCH_INDEX = 2
 const val TAB_TIMER_INDEX = 3
 

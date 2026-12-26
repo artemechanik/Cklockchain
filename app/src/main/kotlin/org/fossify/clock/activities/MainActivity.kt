@@ -250,7 +250,7 @@ class MainActivity : SimpleActivity() {
             refreshMenuItems()
         }
 
-        val tabToOpen = intent.getIntExtra(OPEN_TAB, config.defaultTab)
+        val tabToOpen = intent.getIntExtra(OPEN_TAB, TAB_ALARM)
         intent.removeExtra(OPEN_TAB)
         if (tabToOpen == TAB_TIMER) {
             val timerId = intent.getIntExtra(TIMER_ID, INVALID_TIMER_ID)
@@ -268,14 +268,14 @@ class MainActivity : SimpleActivity() {
     private fun setupTabs() {
         binding.mainTabsHolder.removeAllTabs()
         val tabDrawables = arrayOf(
-            R.drawable.ic_clock_vector,
             R.drawable.ic_alarm_vector,
+            R.drawable.ic_clock_vector,
             R.drawable.ic_stopwatch_vector,
             R.drawable.ic_hourglass_vector
         )
         val tabLabels = arrayOf(
-            R.string.clock,
             org.fossify.commons.R.string.alarm,
+            R.string.clock,
             R.string.stopwatch,
             R.string.timer
         )
@@ -335,15 +335,15 @@ class MainActivity : SimpleActivity() {
     }
 
     private fun getSelectedTabDrawableIds() = arrayOf(
-        R.drawable.ic_clock_filled_vector,
         R.drawable.ic_alarm_filled_vector,
+        R.drawable.ic_clock_filled_vector,
         R.drawable.ic_stopwatch_filled_vector,
         R.drawable.ic_hourglass_filled_vector
     )
 
     private fun getDeselectedTabDrawableIds() = arrayOf(
-        org.fossify.commons.R.drawable.ic_clock_vector,
         R.drawable.ic_alarm_vector,
+        org.fossify.commons.R.drawable.ic_clock_vector,
         R.drawable.ic_stopwatch_vector,
         R.drawable.ic_hourglass_vector
     )
