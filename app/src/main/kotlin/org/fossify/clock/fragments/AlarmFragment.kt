@@ -188,6 +188,29 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
         }
     }
 
+    private fun updateShiftChainButtons(alarms: ArrayList<org.fossify.clock.models.Alarm>) {
+        val chain = alarms.filter {
+            it.label == "Cklockchain · ланцюг" ||
+                it.label.matches(Regex("Cklockchain · [123] зміна"))
+        }
+        val activeHour = if (chain.size >= 6 && chain.all { it.isEnabled }) {
+            chain.map { it.timeInMinutes / 60 }.distinct().singleOrNull()
+        } else {
+            null
+        }
+        val buttons = listOf(
+            binding.shiftChain1 to 4,
+            binding.shiftChain2 to 11,
+            binding.shiftChain3 to 19
+        )
+        buttons.forEach { (button, hour) ->
+            val active = hour == activeHour
+            button.isSelected = active
+            button.alpha = if (activeHour == null || active) 1f else 0.45f
+            button.setTypeface(null, if (active) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL)
+        }
+    }
+
     private fun getSortedAlarms(callback: (alarms: ArrayList<Alarm>) -> Unit) {
         val safeContext = context ?: return
         ensureBackgroundThread {
@@ -239,6 +262,7 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
     private fun setupAlarms() {
         getSortedAlarms { sortedAlarms ->
             alarms = sortedAlarms
+            updateShiftChainButtons(alarms)
             val safeActivity = activity as? SimpleActivity ?: return@getSortedAlarms
             var currAdapter = binding.alarmsList.adapter as? AlarmsAdapter
             if (currAdapter == null) {
