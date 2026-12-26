@@ -1,5 +1,6 @@
 package org.fossify.clock.fragments
 
+import android.app.TimePickerDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -81,9 +82,15 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
     private fun setupViews() {
         binding.apply {
             requireContext().updateTextColors(alarmFragment)
-            shiftChain1.setOnClickListener { enableShiftChain(shift = 1, hour = 4) }
-            shiftChain2.setOnClickListener { enableShiftChain(shift = 2, hour = 11) }
-            shiftChain3.setOnClickListener { enableShiftChain(shift = 3, hour = 19) }
+            listOf(shiftChain1, shiftChain2, shiftChain3).forEachIndexed { index, button ->
+                val shift = index + 1
+                button.setOnClickListener { enableShiftChain(shift) }
+                button.setOnLongClickListener {
+                    pickShiftChainStart(shift)
+                    true
+                }
+            }
+            updateShiftChainButtonTexts()
             alarmFab.setOnClickListener {
                 val newAlarm = root.context.createNewAlarm(DEFAULT_ALARM_MINUTES, 0)
                 newAlarm.isEnabled = true
@@ -95,7 +102,52 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
         setupAlarms()
     }
 
-    private fun enableShiftChain(shift: Int, hour: Int) {
+
+    // Chain shape: six alarms at +0/+5/+10/+20/+30/+40 minutes from the first one.
+    private val shiftChainOffsets = listOf(0, 5, 10, 20, 30, 40)
+
+    private fun shiftChainStart(shift: Int): Int =
+        requireContext().config.shiftChainStartMinutes[shift - 1]
+
+    private fun shiftChainTimes(shift: Int): List<Int> =
+        shiftChainOffsets.map { (shiftChainStart(shift) + it) % (24 * 60) }
+
+    private fun formatMinutes(minutes: Int): String =
+        String.format("%02d:%02d", minutes / 60, minutes % 60)
+
+    private fun updateShiftChainButtonTexts() {
+        val buttons = listOf(binding.shiftChain1, binding.shiftChain2, binding.shiftChain3)
+        buttons.forEachIndexed { index, button ->
+            button.text = "${index + 1} зміна · ${formatMinutes(shiftChainStart(index + 1))}"
+        }
+    }
+
+    // Long-press a shift button to choose the first alarm time; the rest follow.
+    private fun pickShiftChainStart(shift: Int) {
+        val start = shiftChainStart(shift)
+        TimePickerDialog(
+            requireContext(),
+            { _, hourOfDay, minute ->
+                val starts = requireContext().config.shiftChainStartMinutes.toMutableList()
+                starts[shift - 1] = hourOfDay * 60 + minute
+                requireContext().config.shiftChainStartMinutes = starts
+                updateShiftChainButtonTexts()
+                setupAlarms()
+                activity?.toast(
+                    getString(
+                        org.fossify.clock.R.string.shift_chain_start_saved,
+                        shift,
+                        formatMinutes(starts[shift - 1])
+                    )
+                )
+            },
+            start / 60,
+            start % 60,
+            true
+        ).show()
+    }
+
+    private fun enableShiftChain(shift: Int) {
         val safeActivity = activity as? SimpleActivity ?: return
         safeActivity.handleFullScreenNotificationsPermission { granted ->
             if (!granted) {
@@ -104,27 +156,28 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
 
             val context = requireContext()
             val label = "Cklockchain · ланцюг"
-            val minutes = listOf(10, 15, 20, 30, 40, 50)
-            val dayBit = if (hour * 60 + 10 > getCurrentDayMinutes()) TODAY_BIT else TOMORROW_BIT
+            val times = shiftChainTimes(shift)
+            val dayBit = if (times.first() > getCurrentDayMinutes()) TODAY_BIT else TOMORROW_BIT
 
             // One chain of six alarms total: the shift buttons only move its hour.
             // Old per-shift labels are adopted so earlier chains merge into this one.
             val chainAlarms = context.dbHelper.getAlarms().filter {
                 it.label == label || it.label.matches(Regex("Cklockchain · [123] зміна"))
             }
-            val chosen = minutes.mapNotNull { minute ->
-                chainAlarms.filter { it.timeInMinutes % 60 == minute }
-                    .sortedWith(compareByDescending<org.fossify.clock.models.Alarm> { it.isEnabled }
-                        .thenBy { it.id })
-                    .firstOrNull()
-            }
+            // Position in the chain is by time order, so melodies stay with their slot.
+            val chosen = chainAlarms
+                .sortedWith(compareByDescending<org.fossify.clock.models.Alarm> { it.isEnabled }
+                    .thenBy { it.timeInMinutes })
+                .take(shiftChainOffsets.size)
+                .sortedBy { it.timeInMinutes }
             val extras = chainAlarms.filter { alarm -> chosen.none { it.id == alarm.id } }
             if (extras.isNotEmpty()) {
                 context.dbHelper.deleteAlarms(ArrayList(extras))
             }
 
-            val isActive = chosen.size == minutes.size &&
-                chosen.all { it.isEnabled && it.timeInMinutes / 60 == hour }
+            val isActive = chosen.size == times.size &&
+                chosen.all { it.isEnabled } &&
+                chosen.map { it.timeInMinutes }.toSet() == times.toSet()
 
             if (isActive) {
                 chosen.forEach { alarm ->
@@ -143,9 +196,8 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
             }
 
             var saved = 0
-            minutes.forEach { minute ->
-                val timeInMinutes = hour * 60 + minute
-                val alarm = chosen.firstOrNull { it.timeInMinutes % 60 == minute }
+            times.forEachIndexed { index, timeInMinutes ->
+                val alarm = chosen.getOrNull(index)
                     ?: context.createNewAlarm(timeInMinutes, dayBit)
 
                 alarm.timeInMinutes = timeInMinutes
@@ -173,13 +225,13 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
             context.updateWidgets()
             (safeActivity as? MainActivity)?.updateClockTabAlarm()
             setupAlarms()
-            if (saved == minutes.size) {
+            if (saved == times.size) {
                 safeActivity.toast(
                     getString(
                         org.fossify.clock.R.string.shift_chain_enabled,
                         shift,
-                        String.format("%02d:10", hour),
-                        String.format("%02d:50", hour)
+                        formatMinutes(times.first()),
+                        formatMinutes(times.last())
                     )
                 )
             } else {
@@ -189,24 +241,22 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
     }
 
     private fun updateShiftChainButtons(alarms: ArrayList<org.fossify.clock.models.Alarm>) {
+        updateShiftChainButtonTexts()
         val chain = alarms.filter {
             it.label == "Cklockchain · ланцюг" ||
                 it.label.matches(Regex("Cklockchain · [123] зміна"))
         }
-        val activeHour = if (chain.size >= 6 && chain.all { it.isEnabled }) {
-            chain.map { it.timeInMinutes / 60 }.distinct().singleOrNull()
+        val activeShift = if (chain.size >= 6 && chain.all { it.isEnabled }) {
+            val chainTimes = chain.map { it.timeInMinutes }.toSet()
+            (1..3).firstOrNull { shiftChainTimes(it).toSet() == chainTimes }
         } else {
             null
         }
-        val buttons = listOf(
-            binding.shiftChain1 to 4,
-            binding.shiftChain2 to 11,
-            binding.shiftChain3 to 19
-        )
-        buttons.forEach { (button, hour) ->
-            val active = hour == activeHour
+        val buttons = listOf(binding.shiftChain1, binding.shiftChain2, binding.shiftChain3)
+        buttons.forEachIndexed { index, button ->
+            val active = index + 1 == activeShift
             button.isSelected = active
-            button.alpha = if (activeHour == null || active) 1f else 0.45f
+            button.alpha = if (activeShift == null || active) 1f else 0.45f
             button.setTypeface(null, if (active) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL)
         }
     }

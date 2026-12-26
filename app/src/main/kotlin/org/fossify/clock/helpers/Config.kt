@@ -144,6 +144,18 @@ class Config(context: Context) : BaseConfig(context) {
             putString(LAST_DATA_EXPORT_PATH, lastDataExportPath)
         }
 
+    // Cklockchain: first alarm of the chain per shift, minutes from midnight.
+    // Defaults: shift 1 = 04:10, shift 2 = 11:10, shift 3 = 19:10.
+    var shiftChainStartMinutes: List<Int>
+        get() {
+            val stored = prefs.getString(SHIFT_CHAIN_START_MINUTES, null)
+                ?.split(",")?.mapNotNull { it.toIntOrNull() }
+            return if (stored != null && stored.size == 3) stored else listOf(250, 670, 1150)
+        }
+        set(value) = prefs.edit {
+            putString(SHIFT_CHAIN_START_MINUTES, value.joinToString(","))
+        }
+
     @Deprecated("Remove this method in future releases")
     var migrateFirstDayOfWeek: Boolean
         get() = prefs.getBoolean(MIGRATE_FIRST_DAY_OF_WEEK, true)
