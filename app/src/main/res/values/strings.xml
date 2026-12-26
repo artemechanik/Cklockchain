@@ -65,4 +65,8 @@
         https://github.com/FossifyOrg/Commons/tree/master/commons/src/main/res
     -->
 
+    <string name="shift_chain_1">Shift 1 · 04:10</string>
+    <string name="shift_chain_2">Shift 2 · 11:10</string>
+    <string name="shift_chain_3">Shift 3 · 19:10</string>
+    <string name="shift_chain_enabled">Chain enabled: shift %1$d, %2$s–%3$s</string>
 </resources>

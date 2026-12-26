@@ -22,6 +22,9 @@ import org.fossify.clock.extensions.updateWidgets
 import org.fossify.clock.helpers.DEFAULT_ALARM_MINUTES
 import org.fossify.clock.helpers.SORT_BY_ALARM_TIME
 import org.fossify.clock.helpers.SORT_BY_DATE_AND_TIME
+import org.fossify.clock.helpers.TODAY_BIT
+import org.fossify.clock.helpers.TOMORROW_BIT
+import org.fossify.clock.helpers.getCurrentDayMinutes
 import org.fossify.clock.helpers.getTomorrowBit
 import org.fossify.clock.interfaces.ToggleAlarmInterface
 import org.fossify.clock.models.Alarm
@@ -78,6 +81,9 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
     private fun setupViews() {
         binding.apply {
             requireContext().updateTextColors(alarmFragment)
+            shiftChain1.setOnClickListener { enableShiftChain(shift = 1, hour = 4) }
+            shiftChain2.setOnClickListener { enableShiftChain(shift = 2, hour = 11) }
+            shiftChain3.setOnClickListener { enableShiftChain(shift = 3, hour = 19) }
             alarmFab.setOnClickListener {
                 val newAlarm = root.context.createNewAlarm(DEFAULT_ALARM_MINUTES, 0)
                 newAlarm.isEnabled = true
@@ -87,6 +93,55 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
         }
 
         setupAlarms()
+    }
+
+    private fun enableShiftChain(shift: Int, hour: Int) {
+        val safeActivity = activity as? SimpleActivity ?: return
+        safeActivity.handleFullScreenNotificationsPermission { granted ->
+            if (!granted) {
+                return@handleFullScreenNotificationsPermission
+            }
+
+            val context = requireContext()
+            val label = "Cklockchain · $shift зміна"
+            val dayBit = if (hour * 60 + 10 > getCurrentDayMinutes()) TODAY_BIT else TOMORROW_BIT
+            val existingAlarms = context.dbHelper.getAlarms()
+
+            listOf(10, 15, 20, 30, 40, 50).forEach { minute ->
+                val timeInMinutes = hour * 60 + minute
+                val alarm = existingAlarms.firstOrNull {
+                    it.label == label && it.timeInMinutes == timeInMinutes
+                } ?: context.createNewAlarm(timeInMinutes, dayBit)
+
+                alarm.days = dayBit
+                alarm.isEnabled = true
+                alarm.oneShot = false
+                alarm.label = label
+
+                if (alarm.id == 0) {
+                    alarm.id = context.dbHelper.insertAlarm(alarm)
+                } else {
+                    context.dbHelper.updateAlarm(alarm)
+                }
+
+                (safeActivity as? MainActivity)?.alarmController?.scheduleNextOccurrence(
+                    alarm = alarm,
+                    showToasts = false
+                )
+            }
+
+            context.updateWidgets()
+            (safeActivity as? MainActivity)?.updateClockTabAlarm()
+            setupAlarms()
+            safeActivity.toast(
+                getString(
+                    org.fossify.clock.R.string.shift_chain_enabled,
+                    shift,
+                    String.format("%02d:10", hour),
+                    String.format("%02d:50", hour)
+                )
+            )
+        }
     }
 
     private fun getSortedAlarms(callback: (alarms: ArrayList<Alarm>) -> Unit) {

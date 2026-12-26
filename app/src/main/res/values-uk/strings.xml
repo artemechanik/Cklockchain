@@ -55,4 +55,8 @@
     <string name="not_scheduled">Не заплановано</string>
     <string name="missed_alarm">Пропущений будильник</string>
     <string name="replaced_by_another_alarm">Замінено на інший будильник</string>
+    <string name="shift_chain_1">1 зміна · 04:10</string>
+    <string name="shift_chain_2">2 зміна · 11:10</string>
+    <string name="shift_chain_3">3 зміна · 19:10</string>
+    <string name="shift_chain_enabled">Ланцюг увімкнено: %1$d зміна, %2$s–%3$s</string>
 </resources>
