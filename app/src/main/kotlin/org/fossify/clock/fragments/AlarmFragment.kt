@@ -31,6 +31,7 @@ import org.fossify.clock.helpers.getTomorrowBit
 import org.fossify.clock.interfaces.ToggleAlarmInterface
 import org.fossify.clock.models.Alarm
 import org.fossify.clock.models.AlarmEvent
+import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperTextColor
@@ -167,9 +168,9 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
             if (diff <= 0) diff += 24 * 60
             "Наступний через ${diff / 60} год ${diff % 60} хв · ${formatMinutes(next.timeInMinutes)}"
         }
-        binding.shiftChainSkip.backgroundTintList = android.content.res.ColorStateList.valueOf(0xFFFF7A1A.toInt())
+        binding.shiftChainSkip.backgroundTintList = android.content.res.ColorStateList.valueOf(requireContext().getProperPrimaryColor())
         binding.shiftChainSkip.setTextColor(0xFF14100B.toInt())
-        binding.alarmFab.backgroundTintList = android.content.res.ColorStateList.valueOf(0xFFFF7A1A.toInt())
+        binding.alarmFab.backgroundTintList = android.content.res.ColorStateList.valueOf(requireContext().getProperPrimaryColor())
         val buttons = listOf(binding.shiftChain1, binding.shiftChain2, binding.shiftChain3)
         buttons.forEachIndexed { index, button ->
             button.text = "${index + 1} зміна"
@@ -330,9 +331,9 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
             if (diff <= 0) diff += 24 * 60
             "Наступний через ${diff / 60} год ${diff % 60} хв · ${formatMinutes(next.timeInMinutes)}"
         }
-        binding.shiftChainSkip.backgroundTintList = android.content.res.ColorStateList.valueOf(0xFFFF7A1A.toInt())
+        binding.shiftChainSkip.backgroundTintList = android.content.res.ColorStateList.valueOf(requireContext().getProperPrimaryColor())
         binding.shiftChainSkip.setTextColor(0xFF14100B.toInt())
-        binding.alarmFab.backgroundTintList = android.content.res.ColorStateList.valueOf(0xFFFF7A1A.toInt())
+        binding.alarmFab.backgroundTintList = android.content.res.ColorStateList.valueOf(requireContext().getProperPrimaryColor())
         val buttons = listOf(binding.shiftChain1, binding.shiftChain2, binding.shiftChain3)
         buttons.forEachIndexed { index, button ->
             val active = index + 1 == activeShift
@@ -344,7 +345,7 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
             }
             button.setTypeface(null, if (active) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL)
             button.backgroundTintList = android.content.res.ColorStateList.valueOf(
-                if (active) 0xFFFF7A1A.toInt() else 0xFF2A2E3A.toInt()
+                if (active) requireContext().getProperPrimaryColor() else 0xFF2A2E3A.toInt()
             )
             button.setTextColor(if (active) 0xFF14100B.toInt() else 0xFFF4F6FF.toInt())
         }

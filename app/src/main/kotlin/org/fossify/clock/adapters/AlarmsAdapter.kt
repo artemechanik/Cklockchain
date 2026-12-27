@@ -159,7 +159,7 @@ class AlarmsAdapter(
             alarmLabel.beVisibleIf(alarm.label.isNotEmpty() && !alarm.label.startsWith("Cklockchain"))
 
             alarmSwitch.isChecked = alarm.isEnabled
-            alarmSwitch.setColors(textColor, 0xFFFF7A1A.toInt(), backgroundColor)
+            alarmSwitch.setColors(textColor, properPrimaryColor, backgroundColor)
             alarmSwitch.setOnClickListener {
                 toggleAlarm(binding = this, alarm = alarm)
             }
