@@ -1,0 +1,4 @@
+<resources>
+    <string name="chain_auto_short">Auto</string>
+    <string name="chain_skip_short">Skip</string>
+</resources>

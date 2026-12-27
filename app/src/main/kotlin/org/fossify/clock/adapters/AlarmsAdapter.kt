@@ -137,7 +137,7 @@ class AlarmsAdapter(
         ItemAlarmBinding.bind(view).apply {
             alarmHolder.isSelected = isSelected
             alarmDragHandle.beVisibleIf(selectedKeys.isNotEmpty())
-            alarmDragHandle.applyColorFilter(textColor)
+            alarmDragHandle.applyColorFilter(0xFFFFF3E5.toInt())
             alarmDragHandle.setOnTouchListener { _, event ->
                 if (event.action == MotionEvent.ACTION_DOWN) {
                     startReorderDragListener.requestDrag(holder)
@@ -149,17 +149,17 @@ class AlarmsAdapter(
                 showSeconds = false,
                 makeAmPmSmaller = true
             )
-            alarmTime.setTextColor(textColor)
+            alarmTime.setTextColor(if (alarm.isEnabled) 0xFFFFF3E5.toInt() else 0xFF9296A2.toInt())
 
             alarmDays.text = getAlarmSelectedDaysString(alarm)
-            alarmDays.setTextColor(textColor)
+            alarmDays.setTextColor(0xFFC0BEC3.toInt())
 
             alarmLabel.text = alarm.label
-            alarmLabel.setTextColor(textColor)
+            alarmLabel.setTextColor(0xFFFFF3E5.toInt())
             alarmLabel.beVisibleIf(alarm.label.isNotEmpty() && !alarm.label.startsWith("Clockchain") && !alarm.label.startsWith("Cklockchain"))
 
             alarmSwitch.isChecked = alarm.isEnabled
-            alarmSwitch.setColors(textColor, properPrimaryColor, backgroundColor)
+            alarmSwitch.setColors(0xFFFFF3E5.toInt(), 0xFFFF801B.toInt(), 0xFF070A10.toInt())
             alarmSwitch.setOnClickListener {
                 toggleAlarm(binding = this, alarm = alarm)
             }

@@ -31,12 +31,10 @@ import org.fossify.clock.helpers.getTomorrowBit
 import org.fossify.clock.interfaces.ToggleAlarmInterface
 import org.fossify.clock.models.Alarm
 import org.fossify.clock.models.AlarmEvent
-import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.toast
-import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.helpers.SORT_BY_CUSTOM
 import org.fossify.commons.helpers.SORT_BY_DATE_CREATED
 import org.fossify.commons.helpers.ensureBackgroundThread
@@ -84,7 +82,7 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
 
     private fun setupViews() {
         binding.apply {
-            requireContext().updateTextColors(alarmFragment)
+            alarmsPlaceholder.setTextColor(0xFFFFF3E5.toInt())
             listOf(shiftChain1, shiftChain2, shiftChain3).forEachIndexed { index, button ->
                 val shift = index + 1
                 button.setOnClickListener {
@@ -160,19 +158,14 @@ enableShiftChain(shift)
             "Наступного будильника немає"
         } else {
             val diff = ((nextPair.second.timeInMillis - System.currentTimeMillis()) / 60000).toInt().coerceAtLeast(0)
-            "Наступний через ${diff / 60} год ${diff % 60} хв · ${formatMinutes(nextPair.first.timeInMinutes)}"
+            "Наступний через ${diff / 60} год ${diff % 60} хв"
         }
-        binding.shiftChainSkip.backgroundTintList = android.content.res.ColorStateList.valueOf(requireContext().getProperPrimaryColor())
-        binding.shiftChainSkip.setTextColor(0xFF14100B.toInt())
-        binding.alarmFab.backgroundTintList = android.content.res.ColorStateList.valueOf(requireContext().getProperPrimaryColor())
-        val appTypeface = binding.nextAlarmHeader.typeface
-        listOf(binding.shiftChain1, binding.shiftChain2, binding.shiftChain3, binding.shiftChainSkip).forEach {
-            it.typeface = appTypeface
-        }
-        binding.shiftChainAutoToggle.typeface = appTypeface
-        val buttons = listOf(binding.shiftChain1, binding.shiftChain2, binding.shiftChain3)
-        buttons.forEachIndexed { index, button ->
-            button.text = "${index + 1} зміна"
+        binding.chainNextTime.text = nextPair?.let { formatMinutes(it.first.timeInMinutes) }.orEmpty()
+        binding.chainNextTime.visibility = if (nextPair == null) android.view.View.GONE else android.view.View.VISIBLE
+        binding.alarmFab.backgroundTintList = android.content.res.ColorStateList.valueOf(0xFFFF801B.toInt())
+        binding.alarmFab.setColorFilter(0xFF070A10.toInt())
+        listOf(binding.shiftChain1, binding.shiftChain2, binding.shiftChain3).forEachIndexed { index, button ->
+            button.text = "${index + 1} зміна\n${formatMinutes(shiftChainStart(index + 1))}"
         }
     }
 
@@ -321,37 +314,18 @@ enableShiftChain(shift)
         } else {
             null
         }
-        val nextPair = alarms.filter { it.isEnabled }
-            .mapNotNull { alarm -> org.fossify.clock.helpers.getTimeOfNextAlarm(alarm)?.let { alarm to it } }
-            .minByOrNull { it.second.timeInMillis }
-        binding.nextAlarmHeader.text = if (nextPair == null) {
-            "Наступного будильника немає"
-        } else {
-            val diff = ((nextPair.second.timeInMillis - System.currentTimeMillis()) / 60000).toInt().coerceAtLeast(0)
-            "Наступний через ${diff / 60} год ${diff % 60} хв · ${formatMinutes(nextPair.first.timeInMinutes)}"
-        }
-        binding.shiftChainSkip.backgroundTintList = android.content.res.ColorStateList.valueOf(requireContext().getProperPrimaryColor())
-        binding.shiftChainSkip.setTextColor(0xFF14100B.toInt())
-        binding.alarmFab.backgroundTintList = android.content.res.ColorStateList.valueOf(requireContext().getProperPrimaryColor())
-        val appTypeface = binding.nextAlarmHeader.typeface
-        listOf(binding.shiftChain1, binding.shiftChain2, binding.shiftChain3, binding.shiftChainSkip).forEach {
-            it.typeface = appTypeface
-        }
-        binding.shiftChainAutoToggle.typeface = appTypeface
-        val buttons = listOf(binding.shiftChain1, binding.shiftChain2, binding.shiftChain3)
-        buttons.forEachIndexed { index, button ->
-            val active = index + 1 == activeShift
-            button.isSelected = false
-            button.alpha = when {
-                active -> 1f
-                activeShift == null -> 0.6f
-                else -> 0.4f
+        binding.chainLandscape.setImageResource(
+            when (activeShift) {
+                2 -> org.fossify.clock.R.drawable.chain_day
+                3 -> org.fossify.clock.R.drawable.chain_night
+                else -> org.fossify.clock.R.drawable.chain_dawn
             }
-            button.setTypeface(appTypeface, if (active) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL)
-            button.backgroundTintList = android.content.res.ColorStateList.valueOf(
-                if (active) requireContext().getProperPrimaryColor() else 0xFF2A2E3A.toInt()
+        )
+        listOf(binding.shiftChain1, binding.shiftChain2, binding.shiftChain3).forEachIndexed { index, button ->
+            button.isSelected = index + 1 == activeShift
+            button.compoundDrawables[1]?.mutate()?.setTint(
+                if (button.isSelected) 0xFFFF801B.toInt() else 0xFFFFF3E5.toInt()
             )
-            button.setTextColor(if (active) 0xFF14100B.toInt() else 0xFFF4F6FF.toInt())
         }
     }
 
