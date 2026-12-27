@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layoutDirection="ltr">
+
+    <!-- The host always draws the complete time, even without provider updates. -->
+    <TextClock
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:format12Hour="HH:mm"
+        android:format24Hour="HH:mm"
+        android:textColor="#FFFFFF"
+        android:fontFamily="sans-serif-medium"
+        android:fontFeatureSettings="'tnum' 1"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textSize="64sp" />
+
+    <!-- Measure two tabular digits in the launcher's font at its current scale. -->
+    <TextView
+        android:id="@+id/widget_hour_bounds"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="invisible"
+        android:importantForAccessibility="no"
+        android:text="00"
+        android:fontFamily="sans-serif-medium"
+        android:fontFeatureSettings="'tnum' 1"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textSize="64sp" />
+
+    <!-- Each half clips a full, live HH aligned to its outer edge. -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignLeft="@id/widget_hour_bounds"
+        android:layout_alignRight="@id/widget_hour_bounds"
+        android:layout_alignTop="@id/widget_hour_bounds"
+        android:layout_alignBottom="@id/widget_hour_bounds"
+        android:orientation="horizontal">
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clipChildren="true">
+
+            <TextClock
+                android:id="@+id/widget_red_tens"
+                android:layout_width="128sp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="left|top"
+                android:gravity="left|top"
+                android:importantForAccessibility="no"
+                android:visibility="invisible"
+                android:format12Hour="HH"
+                android:format24Hour="HH"
+                android:textColor="#E60012"
+                android:fontFamily="sans-serif-medium"
+                android:fontFeatureSettings="'tnum' 1"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textSize="64sp" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clipChildren="true">
+
+            <TextClock
+                android:id="@+id/widget_red_units"
+                android:layout_width="128sp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="right|top"
+                android:gravity="right|top"
+                android:importantForAccessibility="no"
+                android:visibility="invisible"
+                android:format12Hour="HH"
+                android:format24Hour="HH"
+                android:textColor="#E60012"
+                android:fontFamily="sans-serif-medium"
+                android:fontFeatureSettings="'tnum' 1"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textSize="64sp" />
+        </FrameLayout>
+    </LinearLayout>
+</RelativeLayout>

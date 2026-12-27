@@ -7,10 +7,6 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.graphics.Color
-import android.text.SpannableString
-import android.text.Spanned
-import android.text.style.ForegroundColorSpan
 import android.view.View
 import android.widget.RemoteViews
 import org.fossify.clock.R
@@ -55,13 +51,6 @@ class ClockchainWidget : AppWidgetProvider() {
         val now = LocalDateTime.now()
         val locale = Locale("uk")
         val weekday = now.format(DateTimeFormatter.ofPattern("EEEE", locale))
-        val time = now.format(DateTimeFormatter.ofPattern("HH:mm"))
-        val spannable = SpannableString(time)
-        for (i in 0..1) {
-            if (time[i] == '1') {
-                spannable.setSpan(ForegroundColorSpan(Color.parseColor("#E60012")), i, i + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-            }
-        }
         val date = now.format(DateTimeFormatter.ofPattern("d MMM", locale))
         val nextAlarm = try {
             context.dbHelper.getAlarms().filter { it.isEnabled }.minByOrNull { it.timeInMinutes }
@@ -72,6 +61,9 @@ class ClockchainWidget : AppWidgetProvider() {
         val layoutId = if (options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0) >= 320) R.layout.widget_clockchain_wide else R.layout.widget_clockchain
         val views = RemoteViews(context.packageName, layoutId)
         views.setTextViewText(R.id.widget_weekday, weekday)
+        // Only the accent can lag if Android defers a tick. All clocks run in the host.
+        views.setViewVisibility(R.id.widget_red_tens, if (now.hour / 10 == 1) View.VISIBLE else View.INVISIBLE)
+        views.setViewVisibility(R.id.widget_red_units, if (now.hour % 10 == 1) View.VISIBLE else View.INVISIBLE)
         if (nextAlarm != null) {
             val alarmTime = "%02d:%02d".format(nextAlarm.timeInMinutes / 60, nextAlarm.timeInMinutes % 60)
             views.setTextViewText(R.id.widget_line_left, "$date ·")
