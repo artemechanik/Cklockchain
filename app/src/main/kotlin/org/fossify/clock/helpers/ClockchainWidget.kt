@@ -29,7 +29,7 @@ class ClockchainWidget : AppWidgetProvider() {
 
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
-        if (intent.action == ACTION_TICK) {
+        if (intent.action == ACTION_TICK || intent.action == Intent.ACTION_USER_PRESENT) {
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, ClockchainWidget::class.java))
             ids.forEach { updateWidget(context, manager, it) }
