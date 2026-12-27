@@ -4,19 +4,6 @@
     android:layout_height="wrap_content"
     android:layoutDirection="ltr">
 
-    <!-- The host always draws the complete time, even without provider updates. -->
-    <TextClock
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:format12Hour="HH:mm"
-        android:format24Hour="HH:mm"
-        android:textColor="#FFFFFF"
-        android:fontFamily="sans-serif-medium"
-        android:fontFeatureSettings="'tnum' 1"
-        android:includeFontPadding="false"
-        android:maxLines="1"
-        android:textSize="64sp" />
-
     <!-- Measure two tabular digits in the launcher's font at its current scale. -->
     <TextView
         android:id="@+id/widget_hour_bounds"
@@ -48,16 +35,14 @@
             android:clipChildren="true">
 
             <TextClock
-                android:id="@+id/widget_red_tens"
+                android:id="@+id/widget_hour_tens"
                 android:layout_width="128sp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="left|top"
                 android:gravity="left|top"
-                android:importantForAccessibility="no"
-                android:visibility="invisible"
                 android:format12Hour="HH"
                 android:format24Hour="HH"
-                android:textColor="#E60012"
+                android:textColor="#FFFFFF"
                 android:fontFamily="sans-serif-medium"
                 android:fontFeatureSettings="'tnum' 1"
                 android:includeFontPadding="false"
@@ -72,16 +57,15 @@
             android:clipChildren="true">
 
             <TextClock
-                android:id="@+id/widget_red_units"
+                android:id="@+id/widget_hour_units"
                 android:layout_width="128sp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="right|top"
                 android:gravity="right|top"
                 android:importantForAccessibility="no"
-                android:visibility="invisible"
                 android:format12Hour="HH"
                 android:format24Hour="HH"
-                android:textColor="#E60012"
+                android:textColor="#FFFFFF"
                 android:fontFamily="sans-serif-medium"
                 android:fontFeatureSettings="'tnum' 1"
                 android:includeFontPadding="false"
@@ -89,4 +73,18 @@
                 android:textSize="64sp" />
         </FrameLayout>
     </LinearLayout>
+
+    <TextClock
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_toRightOf="@id/widget_hour_bounds"
+        android:layout_alignTop="@id/widget_hour_bounds"
+        android:format12Hour=":mm"
+        android:format24Hour=":mm"
+        android:textColor="#FFFFFF"
+        android:fontFamily="sans-serif-medium"
+        android:fontFeatureSettings="'tnum' 1"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textSize="64sp" />
 </RelativeLayout>

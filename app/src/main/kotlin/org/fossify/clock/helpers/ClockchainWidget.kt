@@ -7,6 +7,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.view.View
 import android.widget.RemoteViews
 import org.fossify.clock.R
@@ -61,9 +62,10 @@ class ClockchainWidget : AppWidgetProvider() {
         val layoutId = if (options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0) >= 320) R.layout.widget_clockchain_wide else R.layout.widget_clockchain
         val views = RemoteViews(context.packageName, layoutId)
         views.setTextViewText(R.id.widget_weekday, weekday)
-        // Only the accent can lag if Android defers a tick. All clocks run in the host.
-        views.setViewVisibility(R.id.widget_red_tens, if (now.hour / 10 == 1) View.VISIBLE else View.INVISIBLE)
-        views.setViewVisibility(R.id.widget_red_units, if (now.hour % 10 == 1) View.VISIBLE else View.INVISIBLE)
+        // The launcher owns the digits. Delayed updates can only affect the accent.
+        val accent = Color.rgb(230, 0, 18)
+        views.setTextColor(R.id.widget_hour_tens, if (now.hour / 10 == 1) accent else Color.WHITE)
+        views.setTextColor(R.id.widget_hour_units, if (now.hour % 10 == 1) accent else Color.WHITE)
         if (nextAlarm != null) {
             val alarmTime = "%02d:%02d".format(nextAlarm.timeInMinutes / 60, nextAlarm.timeInMinutes % 60)
             views.setTextViewText(R.id.widget_line_left, "$date ·")
