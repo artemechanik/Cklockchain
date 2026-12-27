@@ -164,8 +164,8 @@ abstract class DecodeFontTask : DefaultTask() {
     @TaskAction fun decode() {
         val out = outputDir.get().asFile.resolve("font")
         out.mkdirs()
-        out.resolve("clockchain_white.ttf").writeBytes(Base64.getDecoder().decode(src.get().asFile.readText().trim()))
-        out.resolve("clockchain_red.ttf").writeBytes(Base64.getDecoder().decode(srcRed.get().asFile.readText().trim()))
+        out.resolve("clockchain_white2.ttf").writeBytes(Base64.getDecoder().decode(src.get().asFile.readText().trim()))
+        out.resolve("clockchain_red2.ttf").writeBytes(Base64.getDecoder().decode(srcRed.get().asFile.readText().trim()))
     }
 }
 val decodeClockchainFont = tasks.register<DecodeFontTask>("decodeClockchainFont") {

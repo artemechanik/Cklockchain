@@ -8,10 +8,10 @@
     <TextView android:id="@+id/widget_weekday" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="29sp" android:fontFamily="sans-serif-medium" android:textStyle="normal" />
     <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
         <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
-            <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="64sp" android:includeFontPadding="false" android:fontFamily="@font/clockchain_white" android:format24Hour="HH" android:format12Hour="HH" />
-            <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#E60012" android:textSize="64sp" android:includeFontPadding="false" android:fontFamily="@font/clockchain_red" android:format24Hour="HH" android:format12Hour="HH" />
+            <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="64sp" android:includeFontPadding="false" android:fontFamily="@font/clockchain_white2" android:format24Hour="HH" android:format12Hour="HH" />
+            <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#E60012" android:textSize="64sp" android:includeFontPadding="false" android:fontFamily="@font/clockchain_red2" android:format24Hour="HH" android:format12Hour="HH" />
         </FrameLayout>
-        <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="64sp" android:includeFontPadding="false" android:fontFamily="@font/clockchain_white" android:format24Hour=":mm" android:format12Hour=":mm" />
+        <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="64sp" android:includeFontPadding="false" android:fontFamily="@font/clockchain_white2" android:format24Hour=":mm" android:format12Hour=":mm" />
     </LinearLayout>
     <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
         <TextView android:id="@+id/widget_line_left" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="15sp" android:fontFamily="sans-serif-medium" />
