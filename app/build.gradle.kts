@@ -171,7 +171,7 @@ val decodeClockchainFont = tasks.register("decodeClockchainFont") {
 }
 android {
     sourceSets.getByName("main") {
-        res.directories.add(layout.buildDirectory.dir("generated/clockchainFont").get().asFile)
+        res.directories.add("build/generated/clockchainFont")
     }
 }
 tasks.named("preBuild") { dependsOn(decodeClockchainFont) }
