@@ -139,7 +139,7 @@ object ShiftChainAuto {
             val alarm = chosen.getOrNull(index)
                 ?: context.createNewAlarm(timeInMinutes, TOMORROW_BIT)
             alarm.timeInMinutes = timeInMinutes
-            alarm.days = TOMORROW_BIT
+            alarm.days = 1 shl (tomorrow().dayOfWeek.value - 1)
             alarm.isEnabled = true
             alarm.oneShot = false
             alarm.label = LABEL

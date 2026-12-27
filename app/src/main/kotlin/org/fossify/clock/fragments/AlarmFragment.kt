@@ -229,7 +229,8 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
             val context = requireContext()
             val label = "Clockchain · ланцюг"
             val times = shiftChainTimes(shift)
-            val dayBit = if (times.first() > getCurrentDayMinutes()) TODAY_BIT else TOMORROW_BIT
+            val targetDate = if (times.first() > getCurrentDayMinutes()) java.time.LocalDate.now() else java.time.LocalDate.now().plusDays(1)
+            val dayBit = 1 shl (targetDate.dayOfWeek.value - 1)
 
             // One chain of six alarms total: the shift buttons only move its hour.
             // Old per-shift labels are adopted so earlier chains merge into this one.
