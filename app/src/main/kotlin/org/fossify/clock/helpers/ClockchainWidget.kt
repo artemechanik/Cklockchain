@@ -68,7 +68,9 @@ class ClockchainWidget : AppWidgetProvider() {
         } catch (_: Exception) { null }
         val tomorrowShift = ShiftChainAuto.shiftFor(context, LocalDate.now().plusDays(1))
         val tomorrowText = if (tomorrowShift != null) "завтра $tomorrowShift зміна" else "завтра вихідний"
-        val views = RemoteViews(context.packageName, R.layout.widget_clockchain)
+        val options = manager.getAppWidgetOptions(id)
+        val layoutId = if (options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0) >= 320) R.layout.widget_clockchain_wide else R.layout.widget_clockchain
+        val views = RemoteViews(context.packageName, layoutId)
         views.setTextViewText(R.id.widget_weekday, weekday)
         if (nextAlarm != null) {
             val alarmTime = "%02d:%02d".format(nextAlarm.timeInMinutes / 60, nextAlarm.timeInMinutes % 60)
