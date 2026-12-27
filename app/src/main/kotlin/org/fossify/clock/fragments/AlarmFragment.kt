@@ -153,17 +153,14 @@ enableShiftChain(shift)
         String.format("%02d:%02d", minutes / 60, minutes % 60)
 
     private fun updateShiftChainButtonTexts() {
-        val now = java.util.Calendar.getInstance()
-        val nowMinutes = now.get(java.util.Calendar.HOUR_OF_DAY) * 60 + now.get(java.util.Calendar.MINUTE)
-        val enabled = alarms.filter { it.isEnabled }
-        val next = enabled.filter { it.timeInMinutes > nowMinutes }.minByOrNull { it.timeInMinutes }
-            ?: enabled.minByOrNull { it.timeInMinutes }
-        binding.nextAlarmHeader.text = if (next == null) {
+        val nextPair = alarms.filter { it.isEnabled }
+            .mapNotNull { alarm -> org.fossify.clock.helpers.getTimeOfNextAlarm(alarm)?.let { alarm to it } }
+            .minByOrNull { it.second.timeInMillis }
+        binding.nextAlarmHeader.text = if (nextPair == null) {
             "Наступного будильника немає"
         } else {
-            var diff = next.timeInMinutes - nowMinutes
-            if (diff <= 0) diff += 24 * 60
-            "Наступний через ${diff / 60} год ${diff % 60} хв · ${formatMinutes(next.timeInMinutes)}"
+            val diff = ((nextPair.second.timeInMillis - System.currentTimeMillis()) / 60000).toInt().coerceAtLeast(0)
+            "Наступний через ${diff / 60} год ${diff % 60} хв · ${formatMinutes(nextPair.first.timeInMinutes)}"
         }
         binding.shiftChainSkip.backgroundTintList = android.content.res.ColorStateList.valueOf(requireContext().getProperPrimaryColor())
         binding.shiftChainSkip.setTextColor(0xFF14100B.toInt())
@@ -324,17 +321,14 @@ enableShiftChain(shift)
         } else {
             null
         }
-        val now = java.util.Calendar.getInstance()
-        val nowMinutes = now.get(java.util.Calendar.HOUR_OF_DAY) * 60 + now.get(java.util.Calendar.MINUTE)
-        val enabled = alarms.filter { it.isEnabled }
-        val next = enabled.filter { it.timeInMinutes > nowMinutes }.minByOrNull { it.timeInMinutes }
-            ?: enabled.minByOrNull { it.timeInMinutes }
-        binding.nextAlarmHeader.text = if (next == null) {
+        val nextPair = alarms.filter { it.isEnabled }
+            .mapNotNull { alarm -> org.fossify.clock.helpers.getTimeOfNextAlarm(alarm)?.let { alarm to it } }
+            .minByOrNull { it.second.timeInMillis }
+        binding.nextAlarmHeader.text = if (nextPair == null) {
             "Наступного будильника немає"
         } else {
-            var diff = next.timeInMinutes - nowMinutes
-            if (diff <= 0) diff += 24 * 60
-            "Наступний через ${diff / 60} год ${diff % 60} хв · ${formatMinutes(next.timeInMinutes)}"
+            val diff = ((nextPair.second.timeInMillis - System.currentTimeMillis()) / 60000).toInt().coerceAtLeast(0)
+            "Наступний через ${diff / 60} год ${diff % 60} хв · ${formatMinutes(nextPair.first.timeInMinutes)}"
         }
         binding.shiftChainSkip.backgroundTintList = android.content.res.ColorStateList.valueOf(requireContext().getProperPrimaryColor())
         binding.shiftChainSkip.setTextColor(0xFF14100B.toInt())
