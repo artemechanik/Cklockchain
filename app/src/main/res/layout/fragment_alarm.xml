@@ -11,8 +11,18 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
+        <org.fossify.commons.views.MyTextView
+            android:id="@+id/next_alarm_header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/activity_margin"
+            android:paddingTop="@dimen/activity_margin"
+            android:paddingEnd="@dimen/activity_margin"
+            android:textSize="20sp" />
+
         <LinearLayout
             android:id="@+id/shift_chain_buttons"
+            android:layout_below="@id/next_alarm_header"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"

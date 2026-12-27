@@ -155,6 +155,21 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
         String.format("%02d:%02d", minutes / 60, minutes % 60)
 
     private fun updateShiftChainButtonTexts() {
+        val now = java.util.Calendar.getInstance()
+        val nowMinutes = now.get(java.util.Calendar.HOUR_OF_DAY) * 60 + now.get(java.util.Calendar.MINUTE)
+        val enabled = alarms.filter { it.isEnabled }
+        val next = enabled.filter { it.timeInMinutes > nowMinutes }.minByOrNull { it.timeInMinutes }
+            ?: enabled.minByOrNull { it.timeInMinutes }
+        binding.nextAlarmHeader.text = if (next == null) {
+            "Наступного будильника немає"
+        } else {
+            var diff = next.timeInMinutes - nowMinutes
+            if (diff <= 0) diff += 24 * 60
+            "Наступний через ${diff / 60} год ${diff % 60} хв · ${formatMinutes(next.timeInMinutes)}"
+        }
+        binding.shiftChainSkip.backgroundTintList = android.content.res.ColorStateList.valueOf(0xFFFF7A1A.toInt())
+        binding.shiftChainSkip.setTextColor(0xFF14100B.toInt())
+        binding.alarmFab.backgroundTintList = android.content.res.ColorStateList.valueOf(0xFFFF7A1A.toInt())
         val buttons = listOf(binding.shiftChain1, binding.shiftChain2, binding.shiftChain3)
         buttons.forEachIndexed { index, button ->
             button.text = "${index + 1} зміна"
@@ -303,6 +318,21 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
         } else {
             null
         }
+        val now = java.util.Calendar.getInstance()
+        val nowMinutes = now.get(java.util.Calendar.HOUR_OF_DAY) * 60 + now.get(java.util.Calendar.MINUTE)
+        val enabled = alarms.filter { it.isEnabled }
+        val next = enabled.filter { it.timeInMinutes > nowMinutes }.minByOrNull { it.timeInMinutes }
+            ?: enabled.minByOrNull { it.timeInMinutes }
+        binding.nextAlarmHeader.text = if (next == null) {
+            "Наступного будильника немає"
+        } else {
+            var diff = next.timeInMinutes - nowMinutes
+            if (diff <= 0) diff += 24 * 60
+            "Наступний через ${diff / 60} год ${diff % 60} хв · ${formatMinutes(next.timeInMinutes)}"
+        }
+        binding.shiftChainSkip.backgroundTintList = android.content.res.ColorStateList.valueOf(0xFFFF7A1A.toInt())
+        binding.shiftChainSkip.setTextColor(0xFF14100B.toInt())
+        binding.alarmFab.backgroundTintList = android.content.res.ColorStateList.valueOf(0xFFFF7A1A.toInt())
         val buttons = listOf(binding.shiftChain1, binding.shiftChain2, binding.shiftChain3)
         buttons.forEachIndexed { index, button ->
             val active = index + 1 == activeShift
