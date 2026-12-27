@@ -8,6 +8,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
+import android.os.SystemClock
 import android.view.View
 import android.widget.RemoteViews
 import org.fossify.clock.R
@@ -26,7 +27,14 @@ class ClockchainWidget : AppWidgetProvider() {
 
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
-        if (intent.action == ACTION_TICK || intent.action == Intent.ACTION_USER_PRESENT) {
+        if (intent.action in setOf(
+                ACTION_TICK,
+                Intent.ACTION_USER_PRESENT,
+                Intent.ACTION_TIME_CHANGED,
+                Intent.ACTION_TIMEZONE_CHANGED,
+                Intent.ACTION_MY_PACKAGE_REPLACED
+            )
+        ) {
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, ClockchainWidget::class.java))
             ids.forEach { updateWidget(context, manager, it) }
@@ -37,14 +45,17 @@ class ClockchainWidget : AppWidgetProvider() {
     private fun scheduleNextMinute(context: Context) {
         val manager = AppWidgetManager.getInstance(context)
         if (manager.getAppWidgetIds(ComponentName(context, ClockchainWidget::class.java)).isEmpty()) return
-        val next = System.currentTimeMillis() / 60000 * 60000 + 60000 + 200
+        // Use the monotonic clock so a backward wall-clock adjustment cannot strand the tick.
+        val elapsed = SystemClock.elapsedRealtime()
+        val delay = 60_000L - Math.floorMod(System.currentTimeMillis(), 60_000L)
+        val next = elapsed + delay
         val intent = Intent(context, ClockchainWidget::class.java).setAction(ACTION_TICK)
         val pending = PendingIntent.getBroadcast(context, 7702, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         try {
-            alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC, next, pending)
+            alarmManager.setExactAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME, next, pending)
         } catch (_: SecurityException) {
-            alarmManager.setAndAllowWhileIdle(AlarmManager.RTC, next, pending)
+            alarmManager.setAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME, next, pending)
         }
     }
 
