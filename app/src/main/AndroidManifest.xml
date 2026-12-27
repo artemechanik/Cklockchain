@@ -29,7 +29,7 @@
         android:allowBackup="true"
         android:appCategory="productivity"
         android:icon="@mipmap/ic_launcher"
-        android:label="Clockchain"
+        android:label=""
         android:roundIcon="@mipmap/ic_launcher"
         android:theme="@style/AppTheme">
 
@@ -496,7 +496,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity-alias>
-            <receiver android:name="org.fossify.clock.helpers.ClockchainWidget" android:exported="true" android:label="Clockchain">
+            <receiver android:name="org.fossify.clock.helpers.ClockchainWidget" android:exported="true" android:label="">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="org.fossify.cklockchain.WIDGET_TICK" />
