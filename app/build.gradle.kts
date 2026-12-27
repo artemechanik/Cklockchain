@@ -1,3 +1,4 @@
+import java.util.Base64
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 import org.jetbrains.kotlin.konan.properties.Properties
@@ -164,13 +165,13 @@ val decodeClockchainFont = tasks.register("decodeClockchainFont") {
     doLast {
         val out = outDir.get().asFile
         out.mkdirs()
-        val bytes = java.util.Base64.getDecoder().decode(src.readText().trim())
+        val bytes = Base64.getDecoder().decode(src.readText().trim())
         out.resolve("clockchain_hours.ttf").writeBytes(bytes)
     }
 }
 android {
     sourceSets.getByName("main") {
-        res.srcDir(layout.buildDirectory.dir("generated/clockchainFont"))
+        res.directories.add(layout.buildDirectory.dir("generated/clockchainFont").get().asFile)
     }
 }
 tasks.named("preBuild") { dependsOn(decodeClockchainFont) }
