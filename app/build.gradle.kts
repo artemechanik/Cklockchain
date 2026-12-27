@@ -159,16 +159,18 @@ dependencies {
 
 abstract class DecodeFontTask : DefaultTask() {
     @get:InputFile abstract val src: RegularFileProperty
+    @get:InputFile abstract val srcRed: RegularFileProperty
     @get:OutputDirectory abstract val outputDir: DirectoryProperty
     @TaskAction fun decode() {
         val out = outputDir.get().asFile.resolve("font")
         out.mkdirs()
-        val bytes = Base64.getDecoder().decode(src.get().asFile.readText().trim())
-        out.resolve("clockchain_hours.ttf").writeBytes(bytes)
+        out.resolve("clockchain_white.ttf").writeBytes(Base64.getDecoder().decode(src.get().asFile.readText().trim()))
+        out.resolve("clockchain_red.ttf").writeBytes(Base64.getDecoder().decode(srcRed.get().asFile.readText().trim()))
     }
 }
 val decodeClockchainFont = tasks.register<DecodeFontTask>("decodeClockchainFont") {
-    src.set(layout.projectDirectory.file("src/main/assets/clockchain_hours.b64"))
+    src.set(layout.projectDirectory.file("src/main/assets/clockchain_white.b64"))
+    srcRed.set(layout.projectDirectory.file("src/main/assets/clockchain_red.b64"))
 }
 androidComponents {
     onVariants { variant ->
