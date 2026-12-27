@@ -157,7 +157,7 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
     private fun updateShiftChainButtonTexts() {
         val buttons = listOf(binding.shiftChain1, binding.shiftChain2, binding.shiftChain3)
         buttons.forEachIndexed { index, button ->
-            button.text = "${index + 1} зміна · ${formatMinutes(shiftChainStart(index + 1))}"
+            button.text = "${index + 1} зміна"
         }
     }
 
@@ -313,6 +313,10 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
                 else -> 0.4f
             }
             button.setTypeface(null, if (active) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL)
+            button.backgroundTintList = android.content.res.ColorStateList.valueOf(
+                if (active) 0xFFFF7A1A.toInt() else 0xFF2A2E3A.toInt()
+            )
+            button.setTextColor(if (active) 0xFF14100B.toInt() else 0xFFF4F6FF.toInt())
         }
     }
 
