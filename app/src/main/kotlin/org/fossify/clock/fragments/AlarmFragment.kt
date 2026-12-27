@@ -187,7 +187,7 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
         val start = shiftChainStart(shift)
         val oldTimes = shiftChainTimes(shift).toSet()
         val chain = requireContext().dbHelper.getAlarms().filter {
-            it.label == "Cklockchain · ланцюг" ||
+            it.label == "Clockchain · ланцюг" || it.label == "Cklockchain · ланцюг" ||
                 it.label.matches(Regex("Cklockchain · [123] зміна"))
         }
         val wasActive = chain.size >= 6 && chain.all { it.isEnabled } &&
@@ -227,14 +227,14 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
             }
 
             val context = requireContext()
-            val label = "Cklockchain · ланцюг"
+            val label = "Clockchain · ланцюг"
             val times = shiftChainTimes(shift)
             val dayBit = if (times.first() > getCurrentDayMinutes()) TODAY_BIT else TOMORROW_BIT
 
             // One chain of six alarms total: the shift buttons only move its hour.
             // Old per-shift labels are adopted so earlier chains merge into this one.
             val chainAlarms = context.dbHelper.getAlarms().filter {
-                it.label == label || it.label.matches(Regex("Cklockchain · [123] зміна"))
+                it.label == label || it.label == "Cklockchain · ланцюг" || it.label.matches(Regex("Cklockchain · [123] зміна"))
             }
             // Position in the chain is by time order, so melodies stay with their slot.
             val chosen = chainAlarms
@@ -315,7 +315,7 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
     private fun updateShiftChainButtons(alarms: ArrayList<org.fossify.clock.models.Alarm>) {
         updateShiftChainButtonTexts()
         val chain = alarms.filter {
-            it.label == "Cklockchain · ланцюг" ||
+            it.label == "Clockchain · ланцюг" || it.label == "Cklockchain · ланцюг" ||
                 it.label.matches(Regex("Cklockchain · [123] зміна"))
         }
         val activeShift = if (chain.size >= 6 && chain.all { it.isEnabled }) {

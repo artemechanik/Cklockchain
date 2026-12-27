@@ -16,7 +16,7 @@ import java.time.LocalTime
 import java.time.ZoneId
 
 /**
- * Cklockchain schedule automation.
+ * Clockchain schedule automation.
  *
  * The brigade B schedule for 2027 (with the vacation plan already applied)
  * lives in assets/grafik-b-2027.csv. Once a day at 21:00 the app looks at
@@ -25,7 +25,7 @@ import java.time.ZoneId
  */
 object ShiftChainAuto {
     private val offsets = listOf(0, 5, 10, 20, 30, 40)
-    private const val LABEL = "Cklockchain · ланцюг"
+    private const val LABEL = "Clockchain · ланцюг"
     private const val REQUEST_CODE = 7701
 
     /** Shift number for a date, or null for a day off / unknown date. */
@@ -109,7 +109,7 @@ object ShiftChainAuto {
     /** Enable the chain for a shift tomorrow, or disable it when shift is null. */
     fun setChain(context: Context, shift: Int?) {
         val chain = context.dbHelper.getAlarms().filter {
-            it.label == LABEL || it.label.matches(Regex("Cklockchain · [123] зміна"))
+            it.label == LABEL || it.label == "Clockchain · ланцюг" || it.label == "Cklockchain · ланцюг" || it.label.matches(Regex("Cklockchain · [123] зміна"))
         }
         val chosen = chain
             .sortedWith(

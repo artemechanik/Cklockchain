@@ -156,7 +156,7 @@ class AlarmsAdapter(
 
             alarmLabel.text = alarm.label
             alarmLabel.setTextColor(textColor)
-            alarmLabel.beVisibleIf(alarm.label.isNotEmpty() && !alarm.label.startsWith("Cklockchain"))
+            alarmLabel.beVisibleIf(alarm.label.isNotEmpty() && !alarm.label.startsWith("Clockchain") && !alarm.label.startsWith("Cklockchain"))
 
             alarmSwitch.isChecked = alarm.isEnabled
             alarmSwitch.setColors(textColor, properPrimaryColor, backgroundColor)

@@ -144,7 +144,7 @@ class Config(context: Context) : BaseConfig(context) {
             putString(LAST_DATA_EXPORT_PATH, lastDataExportPath)
         }
 
-    // Cklockchain: first alarm of the chain per shift, minutes from midnight.
+    // Clockchain: first alarm of the chain per shift, minutes from midnight.
     // Defaults: shift 1 = 04:10, shift 2 = 11:10, shift 3 = 19:10.
     var shiftChainStartMinutes: List<Int>
         get() {
