@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.AlarmClock
+import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.WindowManager
 import android.view.animation.AnimationUtils
@@ -178,6 +179,14 @@ class AlarmActivity : SimpleActivity() {
         super.onDestroy()
         swipeGuideFadeHandler.removeCallbacksAndMessages(null)
         EventBus.getDefault().unregister(this)
+    }
+
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        if (keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
+            dismissAlarmAndFinish(config.snoozeTime)
+            return true
+        }
+        return super.onKeyDown(keyCode, event)
     }
 
     private fun snoozeAlarm(overrideSnoozeDuration: Int? = null) {
