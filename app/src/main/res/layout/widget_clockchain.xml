@@ -6,7 +6,10 @@
     android:orientation="vertical"
     android:padding="8dp">
     <TextView android:id="@+id/widget_weekday" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="29sp" android:fontFamily="sans-serif-medium" android:textStyle="normal" />
-    <TextView android:id="@+id/widget_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="64sp" android:includeFontPadding="false" android:lineSpacingMultiplier="0.9" android:fontFamily="sans-serif-medium" android:textStyle="normal" />
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+        <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="64sp" android:includeFontPadding="false" android:fontFamily="@font/clockchain_hours" android:format24Hour="HH" android:format12Hour="HH" />
+        <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="64sp" android:includeFontPadding="false" android:fontFamily="sans-serif-medium" android:format24Hour=":mm" android:format12Hour=":mm" />
+    </LinearLayout>
     <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
         <TextView android:id="@+id/widget_line_left" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="17sp" android:fontFamily="sans-serif-medium" />
         <ImageView android:id="@+id/widget_alarm_icon" android:layout_width="18dp" android:layout_height="18dp" android:layout_marginStart="6dp" android:layout_marginEnd="4dp" android:src="@drawable/ic_alarm_vector" android:tint="#FFFFFF" />

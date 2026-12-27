@@ -155,3 +155,22 @@ dependencies {
     ksp(libs.androidx.room.compiler)
     detektPlugins(libs.compose.detekt)
 }
+
+val decodeClockchainFont = tasks.register("decodeClockchainFont") {
+    val src = file("src/main/assets/clockchain_hours.b64")
+    val outDir = layout.buildDirectory.dir("generated/clockchainFont/font")
+    inputs.file(src)
+    outputs.dir(outDir)
+    doLast {
+        val out = outDir.get().asFile
+        out.mkdirs()
+        val bytes = java.util.Base64.getDecoder().decode(src.readText().trim())
+        out.resolve("clockchain_hours.ttf").writeBytes(bytes)
+    }
+}
+android {
+    sourceSets.getByName("main") {
+        res.srcDir(layout.buildDirectory.dir("generated/clockchainFont"))
+    }
+}
+tasks.named("preBuild") { dependsOn(decodeClockchainFont) }
