@@ -157,21 +157,21 @@ dependencies {
     detektPlugins(libs.compose.detekt)
 }
 
-val decodeClockchainFont = tasks.register("decodeClockchainFont") {
-    val src = file("src/main/assets/clockchain_hours.b64")
-    val outDir = layout.buildDirectory.dir("generated/clockchainFont/font")
-    inputs.file(src)
-    outputs.dir(outDir)
-    doLast {
-        val out = outDir.get().asFile
+abstract class DecodeFontTask : DefaultTask() {
+    @get:InputFile abstract val src: RegularFileProperty
+    @get:OutputDirectory abstract val outputDir: DirectoryProperty
+    @TaskAction fun decode() {
+        val out = outputDir.get().asFile.resolve("font")
         out.mkdirs()
-        val bytes = Base64.getDecoder().decode(src.readText().trim())
+        val bytes = Base64.getDecoder().decode(src.get().asFile.readText().trim())
         out.resolve("clockchain_hours.ttf").writeBytes(bytes)
     }
 }
-android {
-    sourceSets.getByName("main") {
-        res.directories.add("build/generated/clockchainFont")
+val decodeClockchainFont = tasks.register<DecodeFontTask>("decodeClockchainFont") {
+    src.set(layout.projectDirectory.file("src/main/assets/clockchain_hours.b64"))
+}
+androidComponents {
+    onVariants { variant ->
+        variant.sources.res?.addGeneratedSourceDirectory(decodeClockchainFont, DecodeFontTask::outputDir)
     }
 }
-tasks.named("preBuild") { dependsOn(decodeClockchainFont) }
