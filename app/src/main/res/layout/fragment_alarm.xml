@@ -18,7 +18,7 @@
             android:paddingStart="@dimen/activity_margin"
             android:paddingTop="@dimen/activity_margin"
             android:paddingEnd="@dimen/activity_margin"
-            android:textSize="20sp" />
+            android:textSize="17sp" />
 
         <LinearLayout
             android:id="@+id/shift_chain_buttons"

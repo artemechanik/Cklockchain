@@ -171,6 +171,11 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
         binding.shiftChainSkip.backgroundTintList = android.content.res.ColorStateList.valueOf(requireContext().getProperPrimaryColor())
         binding.shiftChainSkip.setTextColor(0xFF14100B.toInt())
         binding.alarmFab.backgroundTintList = android.content.res.ColorStateList.valueOf(requireContext().getProperPrimaryColor())
+        val appTypeface = binding.nextAlarmHeader.typeface
+        listOf(binding.shiftChain1, binding.shiftChain2, binding.shiftChain3, binding.shiftChainSkip).forEach {
+            it.typeface = appTypeface
+        }
+        binding.shiftChainAutoToggle.typeface = appTypeface
         val buttons = listOf(binding.shiftChain1, binding.shiftChain2, binding.shiftChain3)
         buttons.forEachIndexed { index, button ->
             button.text = "${index + 1} зміна"
@@ -334,6 +339,11 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
         binding.shiftChainSkip.backgroundTintList = android.content.res.ColorStateList.valueOf(requireContext().getProperPrimaryColor())
         binding.shiftChainSkip.setTextColor(0xFF14100B.toInt())
         binding.alarmFab.backgroundTintList = android.content.res.ColorStateList.valueOf(requireContext().getProperPrimaryColor())
+        val appTypeface = binding.nextAlarmHeader.typeface
+        listOf(binding.shiftChain1, binding.shiftChain2, binding.shiftChain3, binding.shiftChainSkip).forEach {
+            it.typeface = appTypeface
+        }
+        binding.shiftChainAutoToggle.typeface = appTypeface
         val buttons = listOf(binding.shiftChain1, binding.shiftChain2, binding.shiftChain3)
         buttons.forEachIndexed { index, button ->
             val active = index + 1 == activeShift
@@ -343,7 +353,7 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
                 activeShift == null -> 0.6f
                 else -> 0.4f
             }
-            button.setTypeface(null, if (active) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL)
+            button.setTypeface(appTypeface, if (active) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL)
             button.backgroundTintList = android.content.res.ColorStateList.valueOf(
                 if (active) requireContext().getProperPrimaryColor() else 0xFF2A2E3A.toInt()
             )

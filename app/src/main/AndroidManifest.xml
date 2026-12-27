@@ -25,7 +25,7 @@
         tools:node="remove" />
 
     <application
-        android:name=".App"
+        android:name="org.fossify.clock.App"
         android:allowBackup="true"
         android:appCategory="productivity"
         android:icon="@mipmap/ic_launcher"
@@ -34,7 +34,7 @@
         android:theme="@style/AppTheme">
 
         <activity
-            android:name=".activities.SplashActivity"
+            android:name="org.fossify.clock.activities.SplashActivity"
             android:exported="true"
             android:launchMode="singleTask"
             android:theme="@style/SplashTheme">
@@ -59,21 +59,21 @@
         </activity>
 
         <activity
-            android:name=".activities.IntentHandlerActivity"
+            android:name="org.fossify.clock.activities.IntentHandlerActivity"
             android:configChanges="orientation"
             android:exported="false"
             android:launchMode="singleTask"
             android:windowSoftInputMode="adjustPan" />
 
         <activity
-            android:name=".activities.MainActivity"
+            android:name="org.fossify.clock.activities.MainActivity"
             android:configChanges="orientation"
             android:exported="false"
             android:launchMode="singleTask"
             android:windowSoftInputMode="adjustPan" />
 
         <activity
-            android:name=".activities.AlarmActivity"
+            android:name="org.fossify.clock.activities.AlarmActivity"
             android:configChanges="orientation|screenSize|screenLayout"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -88,7 +88,7 @@
         </activity>
 
         <activity
-            android:name=".activities.SettingsActivity"
+            android:name="org.fossify.clock.activities.SettingsActivity"
             android:configChanges="orientation"
             android:exported="true"
             android:label="@string/settings"
@@ -115,13 +115,13 @@
             android:parentActivityName=".activities.SettingsActivity" />
 
         <activity
-            android:name=".activities.SnoozeReminderActivity"
+            android:name="org.fossify.clock.activities.SnoozeReminderActivity"
             android:configChanges="orientation"
             android:exported="false"
             android:theme="@style/Theme.Transparent" />
 
         <activity
-            android:name=".activities.WidgetDigitalConfigureActivity"
+            android:name="org.fossify.clock.activities.WidgetDigitalConfigureActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/MyWidgetConfigTheme">
@@ -131,7 +131,7 @@
         </activity>
 
         <activity
-            android:name=".activities.WidgetAnalogueConfigureActivity"
+            android:name="org.fossify.clock.activities.WidgetAnalogueConfigureActivity"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/MyWidgetConfigTheme">
@@ -141,17 +141,17 @@
         </activity>
 
         <service
-            android:name=".services.AlarmService"
+            android:name="org.fossify.clock.services.AlarmService"
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Used to notify the user that alarms are running" />
         </service>
 
-        <service android:name=".services.SnoozeService" />
+        <service android:name="org.fossify.clock.services.SnoozeService" />
 
         <service
-            android:name=".services.TimerService"
+            android:name="org.fossify.clock.services.TimerService"
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
@@ -159,27 +159,27 @@
         </service>
 
         <service
-            android:name=".services.StopwatchService"
+            android:name="org.fossify.clock.services.StopwatchService"
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Used to notify the user that stopwatch is running" />
         </service>
 
-        <receiver android:name=".receivers.AlarmReceiver" />
+        <receiver android:name="org.fossify.clock.receivers.AlarmReceiver" />
 
-        <receiver android:name=".receivers.ShiftChainReceiver" />
+        <receiver android:name="org.fossify.clock.receivers.ShiftChainReceiver" />
 
-        <receiver android:name=".receivers.HideTimerReceiver" />
+        <receiver android:name="org.fossify.clock.receivers.HideTimerReceiver" />
 
-        <receiver android:name=".receivers.StopAlarmReceiver" />
+        <receiver android:name="org.fossify.clock.receivers.StopAlarmReceiver" />
 
-        <receiver android:name=".receivers.SkipUpcomingAlarmReceiver" />
+        <receiver android:name="org.fossify.clock.receivers.SkipUpcomingAlarmReceiver" />
 
-        <receiver android:name=".receivers.UpcomingAlarmReceiver" />
+        <receiver android:name="org.fossify.clock.receivers.UpcomingAlarmReceiver" />
 
         <receiver
-            android:name=".receivers.RescheduleAlarmsReceiver"
+            android:name="org.fossify.clock.receivers.RescheduleAlarmsReceiver"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
@@ -192,7 +192,7 @@
         </receiver>
 
         <receiver
-            android:name=".helpers.MyDigitalTimeWidgetProvider"
+            android:name="org.fossify.clock.helpers.MyDigitalTimeWidgetProvider"
             android:exported="true"
             android:label="@string/digital_clock">
 
@@ -207,7 +207,7 @@
         </receiver>
 
         <receiver
-            android:name=".helpers.MyAnalogueTimeWidgetProvider"
+            android:name="org.fossify.clock.helpers.MyAnalogueTimeWidgetProvider"
             android:exported="true"
             android:label="@string/analogue_clock">
 
@@ -222,7 +222,7 @@
         </receiver>
 
         <receiver
-            android:name=".receivers.UpdateWidgetReceiver"
+            android:name="org.fossify.clock.receivers.UpdateWidgetReceiver"
             android:exported="true">
 
             <intent-filter>
@@ -233,7 +233,7 @@
         </receiver>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Red"
+            android:name="org.fossify.clock.activities.SplashActivity.Red"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_red"
@@ -247,7 +247,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Pink"
+            android:name="org.fossify.clock.activities.SplashActivity.Pink"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_pink"
@@ -261,7 +261,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Purple"
+            android:name="org.fossify.clock.activities.SplashActivity.Purple"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_purple"
@@ -275,7 +275,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Deep_purple"
+            android:name="org.fossify.clock.activities.SplashActivity.Deep_purple"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_deep_purple"
@@ -289,7 +289,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Indigo"
+            android:name="org.fossify.clock.activities.SplashActivity.Indigo"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_indigo"
@@ -303,7 +303,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Blue"
+            android:name="org.fossify.clock.activities.SplashActivity.Blue"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_blue"
@@ -317,7 +317,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Light_blue"
+            android:name="org.fossify.clock.activities.SplashActivity.Light_blue"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_light_blue"
@@ -331,7 +331,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Cyan"
+            android:name="org.fossify.clock.activities.SplashActivity.Cyan"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_cyan"
@@ -345,7 +345,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Teal"
+            android:name="org.fossify.clock.activities.SplashActivity.Teal"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_teal"
@@ -359,7 +359,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Green"
+            android:name="org.fossify.clock.activities.SplashActivity.Green"
             android:enabled="true"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
@@ -373,7 +373,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Light_green"
+            android:name="org.fossify.clock.activities.SplashActivity.Light_green"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_light_green"
@@ -387,7 +387,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Lime"
+            android:name="org.fossify.clock.activities.SplashActivity.Lime"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_lime"
@@ -401,7 +401,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Yellow"
+            android:name="org.fossify.clock.activities.SplashActivity.Yellow"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_yellow"
@@ -415,7 +415,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Amber"
+            android:name="org.fossify.clock.activities.SplashActivity.Amber"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_amber"
@@ -429,7 +429,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Orange"
+            android:name="org.fossify.clock.activities.SplashActivity.Orange"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_orange"
@@ -442,7 +442,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Deep_orange"
+            android:name="org.fossify.clock.activities.SplashActivity.Deep_orange"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_deep_orange"
@@ -456,7 +456,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Brown"
+            android:name="org.fossify.clock.activities.SplashActivity.Brown"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_brown"
@@ -470,7 +470,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Blue_grey"
+            android:name="org.fossify.clock.activities.SplashActivity.Blue_grey"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_blue_grey"
@@ -484,7 +484,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".activities.SplashActivity.Grey_black"
+            android:name="org.fossify.clock.activities.SplashActivity.Grey_black"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_grey_black"
