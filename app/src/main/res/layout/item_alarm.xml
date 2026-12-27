@@ -7,12 +7,12 @@
     android:layout_height="wrap_content"
     android:background="@drawable/chain_row"
     android:layout_marginHorizontal="@dimen/activity_margin"
-    android:minHeight="54dp"
+    android:minHeight="48dp"
     android:clickable="true"
     android:focusable="true"
     android:foreground="@drawable/selector"
     android:paddingHorizontal="2dp"
-    android:paddingVertical="5dp">
+    android:paddingVertical="0dp">
 
     <org.fossify.commons.views.MyTextView
         android:id="@+id/alarm_time"
@@ -23,7 +23,6 @@
         android:includeFontPadding="false"
         android:maxLines="1"
         android:textSize="31sp"
-        android:fontFamily="sans-serif-light"
         android:maxWidth="155dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"

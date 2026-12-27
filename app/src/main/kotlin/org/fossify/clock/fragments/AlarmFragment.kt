@@ -34,6 +34,13 @@ import org.fossify.clock.models.AlarmEvent
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperTextColor
+import org.fossify.commons.extensions.getProperPrimaryColor
+import org.fossify.commons.extensions.updateTextColors
+import android.content.res.ColorStateList
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.StateListDrawable
+import androidx.core.graphics.ColorUtils
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.helpers.SORT_BY_CUSTOM
 import org.fossify.commons.helpers.SORT_BY_DATE_CREATED
@@ -82,7 +89,7 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
 
     private fun setupViews() {
         binding.apply {
-            alarmsPlaceholder.setTextColor(0xFFFFF3E5.toInt())
+            applyAlarmTheme()
             listOf(shiftChain1, shiftChain2, shiftChain3).forEachIndexed { index, button ->
                 val shift = index + 1
                 button.setOnClickListener {
@@ -107,6 +114,62 @@ enableShiftChain(shift)
     }
 
 
+
+    private fun applyAlarmTheme() {
+        val context = requireContext()
+        val background = context.getProperBackgroundColor()
+        val text = context.getProperTextColor()
+        val primary = context.getProperPrimaryColor()
+        val dp = context.resources.displayMetrics.density
+        val neutral = ColorUtils.blendARGB(background, text, 0.07f)
+        val border = ColorUtils.blendARGB(background, text, 0.30f)
+
+        context.updateTextColors(binding.alarmFragment)
+        binding.alarmFragment.setBackgroundColor(background)
+        binding.chainHeroContent.background = GradientDrawable(
+            GradientDrawable.Orientation.LEFT_RIGHT,
+            intArrayOf(ColorUtils.setAlphaComponent(background, 238),
+                ColorUtils.setAlphaComponent(background, 190),
+                ColorUtils.setAlphaComponent(background, 25))
+        )
+        binding.nextAlarmHeader.setTextColor(text)
+        binding.chainNextTime.setTextColor(text)
+        binding.shiftChainTomorrow.setTextColor(text)
+        binding.shiftChainSkip.setTextColor(primary)
+        val appTypeface = binding.nextAlarmHeader.typeface
+        val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
+        binding.shiftChainAutoToggle.apply {
+            setTextColor(text)
+            this.typeface = appTypeface
+            trackTintList = ColorStateList(states, intArrayOf(primary, border))
+            thumbTintList = ColorStateList(states, intArrayOf(
+                if (ColorUtils.calculateLuminance(primary) > 0.4) Color.BLACK else Color.WHITE, text
+            ))
+        }
+
+        fun card(fill: Int, stroke: Int, width: Int) = GradientDrawable().apply {
+            cornerRadius = 14 * dp
+            setColor(fill)
+            setStroke((width * dp).toInt().coerceAtLeast(1), stroke)
+        }
+
+        listOf(binding.shiftChain1, binding.shiftChain2, binding.shiftChain3).forEach { button ->
+            button.typeface = appTypeface
+            button.setTextColor(text)
+            button.backgroundTintList = null
+            button.background = StateListDrawable().apply {
+                addState(intArrayOf(android.R.attr.state_pressed),
+                    card(ColorUtils.blendARGB(background, primary, 0.25f), primary, 2))
+                addState(intArrayOf(android.R.attr.state_selected),
+                    card(ColorUtils.blendARGB(background, primary, 0.14f), primary, 2))
+                addState(intArrayOf(), card(neutral, border, 1))
+            }
+            button.compoundDrawables[1]?.mutate()?.setTint(if (button.isSelected) primary else text)
+        }
+
+        binding.alarmFab.backgroundTintList = ColorStateList.valueOf(primary)
+        binding.alarmFab.setColorFilter(if (ColorUtils.calculateLuminance(primary) > 0.4) Color.BLACK else Color.WHITE)
+    }
 
     private fun setupShiftChainAuto() {
         val context = requireContext()
@@ -162,8 +225,6 @@ enableShiftChain(shift)
         }
         binding.chainNextTime.text = nextPair?.let { formatMinutes(it.first.timeInMinutes) }.orEmpty()
         binding.chainNextTime.visibility = if (nextPair == null) android.view.View.GONE else android.view.View.VISIBLE
-        binding.alarmFab.backgroundTintList = android.content.res.ColorStateList.valueOf(0xFFFF801B.toInt())
-        binding.alarmFab.setColorFilter(0xFF070A10.toInt())
         listOf(binding.shiftChain1, binding.shiftChain2, binding.shiftChain3).forEachIndexed { index, button ->
             button.text = "${index + 1} зміна\n${formatMinutes(shiftChainStart(index + 1))}"
         }
@@ -324,7 +385,7 @@ enableShiftChain(shift)
         listOf(binding.shiftChain1, binding.shiftChain2, binding.shiftChain3).forEachIndexed { index, button ->
             button.isSelected = index + 1 == activeShift
             button.compoundDrawables[1]?.mutate()?.setTint(
-                if (button.isSelected) 0xFFFF801B.toInt() else 0xFFFFF3E5.toInt()
+                if (button.isSelected) requireContext().getProperPrimaryColor() else requireContext().getProperTextColor()
             )
         }
     }

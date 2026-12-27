@@ -136,8 +136,9 @@ class AlarmsAdapter(
         val isSelected = selectedKeys.contains(alarm.id)
         ItemAlarmBinding.bind(view).apply {
             alarmHolder.isSelected = isSelected
+            alarmHolder.background?.mutate()?.setTint(androidx.core.graphics.ColorUtils.blendARGB(backgroundColor, textColor, 0.24f))
             alarmDragHandle.beVisibleIf(selectedKeys.isNotEmpty())
-            alarmDragHandle.applyColorFilter(0xFFFFF3E5.toInt())
+            alarmDragHandle.applyColorFilter(textColor)
             alarmDragHandle.setOnTouchListener { _, event ->
                 if (event.action == MotionEvent.ACTION_DOWN) {
                     startReorderDragListener.requestDrag(holder)
@@ -149,17 +150,17 @@ class AlarmsAdapter(
                 showSeconds = false,
                 makeAmPmSmaller = true
             )
-            alarmTime.setTextColor(if (alarm.isEnabled) 0xFFFFF3E5.toInt() else 0xFF9296A2.toInt())
+            alarmTime.setTextColor(if (alarm.isEnabled) textColor else androidx.core.graphics.ColorUtils.blendARGB(backgroundColor, textColor, 0.62f))
 
             alarmDays.text = getAlarmSelectedDaysString(alarm)
-            alarmDays.setTextColor(0xFFC0BEC3.toInt())
+            alarmDays.setTextColor(textColor)
 
             alarmLabel.text = alarm.label
-            alarmLabel.setTextColor(0xFFFFF3E5.toInt())
+            alarmLabel.setTextColor(textColor)
             alarmLabel.beVisibleIf(alarm.label.isNotEmpty() && !alarm.label.startsWith("Clockchain") && !alarm.label.startsWith("Cklockchain"))
 
             alarmSwitch.isChecked = alarm.isEnabled
-            alarmSwitch.setColors(0xFFFFF3E5.toInt(), 0xFFFF801B.toInt(), 0xFF070A10.toInt())
+            alarmSwitch.setColors(textColor, properPrimaryColor, backgroundColor)
             alarmSwitch.setOnClickListener {
                 toggleAlarm(binding = this, alarm = alarm)
             }
