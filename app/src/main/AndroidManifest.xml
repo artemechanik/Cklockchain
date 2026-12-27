@@ -233,12 +233,12 @@
         </receiver>
 
         <activity-alias
-            android:name="org.fossify.clock.activities.SplashActivity.Red"
+            android:name="org.fossify.cklockchain.activities.SplashActivity.Red"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_red"
             android:roundIcon="@mipmap/ic_launcher_red"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="org.fossify.clock.activities.SplashActivity">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -247,12 +247,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="org.fossify.clock.activities.SplashActivity.Pink"
+            android:name="org.fossify.cklockchain.activities.SplashActivity.Pink"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_pink"
             android:roundIcon="@mipmap/ic_launcher_pink"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="org.fossify.clock.activities.SplashActivity">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -261,12 +261,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="org.fossify.clock.activities.SplashActivity.Purple"
+            android:name="org.fossify.cklockchain.activities.SplashActivity.Purple"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_purple"
             android:roundIcon="@mipmap/ic_launcher_purple"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="org.fossify.clock.activities.SplashActivity">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -275,12 +275,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="org.fossify.clock.activities.SplashActivity.Deep_purple"
+            android:name="org.fossify.cklockchain.activities.SplashActivity.Deep_purple"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_deep_purple"
             android:roundIcon="@mipmap/ic_launcher_deep_purple"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="org.fossify.clock.activities.SplashActivity">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -289,12 +289,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="org.fossify.clock.activities.SplashActivity.Indigo"
+            android:name="org.fossify.cklockchain.activities.SplashActivity.Indigo"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_indigo"
             android:roundIcon="@mipmap/ic_launcher_indigo"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="org.fossify.clock.activities.SplashActivity">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -303,12 +303,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="org.fossify.clock.activities.SplashActivity.Blue"
+            android:name="org.fossify.cklockchain.activities.SplashActivity.Blue"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_blue"
             android:roundIcon="@mipmap/ic_launcher_blue"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="org.fossify.clock.activities.SplashActivity">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -317,12 +317,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="org.fossify.clock.activities.SplashActivity.Light_blue"
+            android:name="org.fossify.cklockchain.activities.SplashActivity.Light_blue"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_light_blue"
             android:roundIcon="@mipmap/ic_launcher_light_blue"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="org.fossify.clock.activities.SplashActivity">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -331,12 +331,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="org.fossify.clock.activities.SplashActivity.Cyan"
+            android:name="org.fossify.cklockchain.activities.SplashActivity.Cyan"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_cyan"
             android:roundIcon="@mipmap/ic_launcher_cyan"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="org.fossify.clock.activities.SplashActivity">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -345,12 +345,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="org.fossify.clock.activities.SplashActivity.Teal"
+            android:name="org.fossify.cklockchain.activities.SplashActivity.Teal"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_teal"
             android:roundIcon="@mipmap/ic_launcher_teal"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="org.fossify.clock.activities.SplashActivity">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -359,12 +359,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="org.fossify.clock.activities.SplashActivity.Green"
+            android:name="org.fossify.cklockchain.activities.SplashActivity.Green"
             android:enabled="true"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="org.fossify.clock.activities.SplashActivity">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -373,12 +373,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="org.fossify.clock.activities.SplashActivity.Light_green"
+            android:name="org.fossify.cklockchain.activities.SplashActivity.Light_green"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_light_green"
             android:roundIcon="@mipmap/ic_launcher_light_green"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="org.fossify.clock.activities.SplashActivity">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -387,12 +387,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="org.fossify.clock.activities.SplashActivity.Lime"
+            android:name="org.fossify.cklockchain.activities.SplashActivity.Lime"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_lime"
             android:roundIcon="@mipmap/ic_launcher_lime"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="org.fossify.clock.activities.SplashActivity">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -401,12 +401,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="org.fossify.clock.activities.SplashActivity.Yellow"
+            android:name="org.fossify.cklockchain.activities.SplashActivity.Yellow"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_yellow"
             android:roundIcon="@mipmap/ic_launcher_yellow"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="org.fossify.clock.activities.SplashActivity">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -415,12 +415,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="org.fossify.clock.activities.SplashActivity.Amber"
+            android:name="org.fossify.cklockchain.activities.SplashActivity.Amber"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_amber"
             android:roundIcon="@mipmap/ic_launcher_amber"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="org.fossify.clock.activities.SplashActivity">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -429,12 +429,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="org.fossify.clock.activities.SplashActivity.Orange"
+            android:name="org.fossify.cklockchain.activities.SplashActivity.Orange"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_orange"
             android:roundIcon="@mipmap/ic_launcher_orange"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="org.fossify.clock.activities.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -442,12 +442,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="org.fossify.clock.activities.SplashActivity.Deep_orange"
+            android:name="org.fossify.cklockchain.activities.SplashActivity.Deep_orange"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_deep_orange"
             android:roundIcon="@mipmap/ic_launcher_deep_orange"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="org.fossify.clock.activities.SplashActivity">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -456,12 +456,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="org.fossify.clock.activities.SplashActivity.Brown"
+            android:name="org.fossify.cklockchain.activities.SplashActivity.Brown"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_brown"
             android:roundIcon="@mipmap/ic_launcher_brown"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="org.fossify.clock.activities.SplashActivity">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -470,12 +470,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="org.fossify.clock.activities.SplashActivity.Blue_grey"
+            android:name="org.fossify.cklockchain.activities.SplashActivity.Blue_grey"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_blue_grey"
             android:roundIcon="@mipmap/ic_launcher_blue_grey"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="org.fossify.clock.activities.SplashActivity">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -484,12 +484,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="org.fossify.clock.activities.SplashActivity.Grey_black"
+            android:name="org.fossify.cklockchain.activities.SplashActivity.Grey_black"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_grey_black"
             android:roundIcon="@mipmap/ic_launcher_grey_black"
-            android:targetActivity=".activities.SplashActivity">
+            android:targetActivity="org.fossify.clock.activities.SplashActivity">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
