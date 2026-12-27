@@ -70,7 +70,6 @@ class ClockchainWidget : AppWidgetProvider() {
         val tomorrowText = if (tomorrowShift != null) "завтра $tomorrowShift зміна" else "завтра вихідний"
         val views = RemoteViews(context.packageName, R.layout.widget_clockchain)
         views.setTextViewText(R.id.widget_weekday, weekday)
-        views.setTextViewText(R.id.widget_time, spannable)
         if (nextAlarm != null) {
             val alarmTime = "%02d:%02d".format(nextAlarm.timeInMinutes / 60, nextAlarm.timeInMinutes % 60)
             views.setTextViewText(R.id.widget_line_left, "$date ·")
