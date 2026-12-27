@@ -88,10 +88,7 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
             listOf(shiftChain1, shiftChain2, shiftChain3).forEachIndexed { index, button ->
                 val shift = index + 1
                 button.setOnClickListener {
-                    // Manual decision for tomorrow wins over the evening auto check.
-                    requireContext().config.shiftChainManualDate =
-                        ShiftChainAuto.tomorrow().toString()
-                    enableShiftChain(shift)
+enableShiftChain(shift)
                 }
                 button.setOnLongClickListener {
                     pickShiftChainStart(shift)
@@ -231,6 +228,8 @@ class AlarmFragment : Fragment(), ToggleAlarmInterface {
             val times = shiftChainTimes(shift)
             val targetDate = if (times.first() > getCurrentDayMinutes()) java.time.LocalDate.now() else java.time.LocalDate.now().plusDays(1)
             val dayBit = 1 shl (targetDate.dayOfWeek.value - 1)
+            // Manual decision blocks auto only for its own target date.
+            context.config.shiftChainManualDate = targetDate.toString()
 
             // One chain of six alarms total: the shift buttons only move its hour.
             // Old per-shift labels are adopted so earlier chains merge into this one.
