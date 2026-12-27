@@ -496,5 +496,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity-alias>
+            <receiver android:name="org.fossify.clock.helpers.ClockchainWidget" android:exported="true" android:label="Clockchain">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="org.fossify.cklockchain.WIDGET_TICK" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_clockchain_info" />
+        </receiver>
     </application>
 </manifest>
