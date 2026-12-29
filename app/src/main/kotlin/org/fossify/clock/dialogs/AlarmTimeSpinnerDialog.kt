@@ -3,7 +3,13 @@ package org.fossify.clock.dialogs
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.media.AudioAttributes
+import android.os.Build
 import android.os.SystemClock
+import android.os.VibrationAttributes
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
 import android.util.TypedValue
 import android.view.HapticFeedbackConstants
 import android.view.View
@@ -30,6 +36,12 @@ class AlarmTimeSpinnerDialog(
 ) {
     private val binding = DialogAlarmTimeSpinnerBinding.inflate(activity.layoutInflater)
     private var lastHapticAt = 0L
+    private val vibrator: Vibrator? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        activity.getSystemService(VibratorManager::class.java)?.defaultVibrator
+    } else {
+        @Suppress("DEPRECATION")
+        activity.getSystemService(Vibrator::class.java)
+    }
 
     init {
         val background = activity.getProperBackgroundColor()
@@ -56,6 +68,8 @@ class AlarmTimeSpinnerDialog(
                 wheel.selectedTextColor = text
                 wheel.dividerColor = Color.TRANSPARENT
                 wheel.setWrapSelectorWheel(true)
+                // Library default is 8; a divisor of 6 permits a gentler, longer fling.
+                wheel.setMaxFlingVelocityCoefficient(6)
             }
 
             // Keep the 24-hour value internally in both display formats.
@@ -78,7 +92,7 @@ class AlarmTimeSpinnerDialog(
                 wheel.setOnValueChangedListener { picker, _, _ ->
                     val now = SystemClock.elapsedRealtime()
                     if (now - lastHapticAt >= 45L) {
-                        picker.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                        hapticTick(picker)
                         lastHapticAt = now
                     }
                     updateSelection()
@@ -97,6 +111,31 @@ class AlarmTimeSpinnerDialog(
             .apply {
                 activity.setupDialogStuff(binding.root, this, R.string.alarm_spinner_title)
             }
+    }
+
+    private fun hapticTick(view: View) {
+        val motor = vibrator
+        if (motor == null || !motor.hasVibrator()) {
+            view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+            return
+        }
+
+        // A short explicit pulse avoids relying on the OEM's CLOCK_TICK mapping.
+        // Mark it as touch feedback so Android can apply the user's haptic settings.
+        val amplitude = if (motor.hasAmplitudeControl()) 160 else VibrationEffect.DEFAULT_AMPLITUDE
+        val tick = VibrationEffect.createOneShot(16L, amplitude)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val attributes = VibrationAttributes.Builder()
+                .setUsage(VibrationAttributes.USAGE_TOUCH)
+                .build()
+            motor.vibrate(tick, attributes)
+        } else {
+            val attributes = AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                .build()
+            @Suppress("DEPRECATION")
+            motor.vibrate(tick, attributes)
+        }
     }
 
     private fun updateSelection() = with(binding) {
