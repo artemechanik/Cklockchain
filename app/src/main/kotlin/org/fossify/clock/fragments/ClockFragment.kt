@@ -1,12 +1,17 @@
 package org.fossify.clock.fragments
 
+import android.content.res.ColorStateList
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.graphics.ColorUtils
 import androidx.fragment.app.Fragment
+import org.fossify.clock.R
 import org.fossify.clock.activities.SimpleActivity
 import org.fossify.clock.adapters.TimeZonesAdapter
 import org.fossify.clock.databinding.FragmentClockBinding
@@ -23,6 +28,7 @@ import org.fossify.clock.helpers.getPassedSeconds
 import org.fossify.clock.models.MyTimeZone
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getProperBackgroundColor
+import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.updateTextColors
 import java.util.Calendar
@@ -31,6 +37,7 @@ class ClockFragment : Fragment() {
     private val ONE_SECOND = 1000L
 
     private var passedSeconds = 0
+    private var landscapeResource = 0
     private var calendar = Calendar.getInstance()
     private val updateHandler = Handler(Looper.getMainLooper())
 
@@ -42,6 +49,7 @@ class ClockFragment : Fragment() {
         savedInstanceState: Bundle?,
     ): View {
         binding = FragmentClockBinding.inflate(inflater, container, false)
+        landscapeResource = 0
         return binding.root
     }
 
@@ -71,7 +79,32 @@ class ClockFragment : Fragment() {
         val safeContext = context ?: return
         binding.apply {
             safeContext.updateTextColors(clockFragment)
-            clockTime.setTextColor(safeContext.getProperTextColor())
+            val background = safeContext.getProperBackgroundColor()
+            val text = safeContext.getProperTextColor()
+            val primary = ColorUtils.setAlphaComponent(safeContext.getProperPrimaryColor(), 255)
+            clockFragment.setBackgroundColor(background)
+            val imageHeightDp = when {
+                resources.configuration.screenHeightDp < 420 -> 56
+                resources.configuration.screenHeightDp < 560 -> 96
+                else -> 144
+            }
+            clockLandscapeFrame.layoutParams = clockLandscapeFrame.layoutParams.apply {
+                height = (imageHeightDp * resources.displayMetrics.density).toInt()
+            }
+            clockTime.setTextColor(text)
+            clockTime.compactSeconds = true
+            clockDate.setTextColor(text)
+            clockWorldTitle.setTextColor(text)
+            clockLandscapeFade.background = GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                intArrayOf(ColorUtils.setAlphaComponent(background, 0), ColorUtils.setAlphaComponent(background, 24), background)
+            )
+            clockFab.backgroundTintList = ColorStateList.valueOf(primary)
+            clockFab.setColorFilter(
+                if (ColorUtils.calculateContrast(Color.WHITE, primary) >= ColorUtils.calculateContrast(Color.BLACK, primary))
+                    Color.WHITE else Color.BLACK
+            )
+            updateLandscape()
             val clockFormat = if (safeContext.config.use24HourFormat) {
                 FORMAT_24H_WITH_SECONDS
             } else {
@@ -93,6 +126,7 @@ class ClockFragment : Fragment() {
         val minutes = (passedSeconds / 60) % 60
         val seconds = passedSeconds % 60
         if (seconds == 0) {
+            updateLandscape()
             if (hours == 0 && minutes == 0) {
                 updateDate()
             }
@@ -104,6 +138,19 @@ class ClockFragment : Fragment() {
             passedSeconds++
             updateCurrentTime()
         }, ONE_SECOND)
+    }
+
+    private fun updateLandscape() {
+        val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+        val resource = when (hour) {
+            in 5..8, in 17..20 -> R.drawable.chain_dawn
+            in 9..16 -> R.drawable.chain_day
+            else -> R.drawable.chain_night
+        }
+        if (resource != landscapeResource) {
+            landscapeResource = resource
+            binding.clockLandscape.setImageResource(resource)
+        }
     }
 
     private fun updateDate() {

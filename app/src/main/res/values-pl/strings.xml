@@ -63,4 +63,6 @@
     <string name="ring_snooze_for">Odłóż na %1$d min</string>
     <string name="ring_stop">Zatrzymaj alarm</string>
     <string name="ring_swipe_up">Przesuń w górę, aby zatrzymać alarm</string>
+    <string name="clock_world_time">Czas na świecie</string>
+    <string name="clock_add_city">Dodaj miasto</string>
 </resources>

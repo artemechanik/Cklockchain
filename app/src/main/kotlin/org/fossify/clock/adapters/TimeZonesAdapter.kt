@@ -1,6 +1,8 @@
 package org.fossify.clock.adapters
 
 import android.annotation.SuppressLint
+import android.graphics.drawable.GradientDrawable
+import androidx.core.graphics.ColorUtils
 import android.view.Menu
 import android.view.View
 import android.view.ViewGroup
@@ -14,6 +16,7 @@ import org.fossify.clock.models.MyTimeZone
 import org.fossify.commons.adapters.MyRecyclerViewAdapter
 import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beVisible
+import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.views.MyRecyclerView
 import java.util.Calendar
 import java.util.Date
@@ -114,6 +117,13 @@ class TimeZonesAdapter(activity: SimpleActivity, var timeZones: ArrayList<MyTime
         val isSelected = selectedKeys.contains(timeZone.id)
         ItemTimeZoneBinding.bind(view).apply {
             timeZoneFrame.isSelected = isSelected
+            val background = activity.getProperBackgroundColor()
+            val dp = activity.resources.displayMetrics.density
+            timeZoneHolder.background = GradientDrawable().apply {
+                cornerRadius = 14f * dp
+                setColor(ColorUtils.blendARGB(background, textColor, if (isSelected) 0.14f else 0.07f))
+                setStroke(dp.toInt().coerceAtLeast(1), ColorUtils.blendARGB(background, textColor, 0.22f))
+            }
             timeZoneTitle.text = timeZone.title
             timeZoneTitle.setTextColor(textColor)
 
