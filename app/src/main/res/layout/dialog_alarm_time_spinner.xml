@@ -16,7 +16,7 @@
         android:orientation="horizontal"
         android:paddingBottom="6dp">
 
-        <TextView
+        <org.fossify.commons.views.MyTextView
             android:id="@+id/alarm_spinner_hours_label"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -29,7 +29,7 @@
             android:layout_width="28dp"
             android:layout_height="1dp" />
 
-        <TextView
+        <org.fossify.commons.views.MyTextView
             android:id="@+id/alarm_spinner_minutes_label"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -74,17 +74,14 @@
                 app:np_max="23"
                 app:np_min="0"
                 app:np_selectedTextSize="44sp"
-                app:np_selectedTypeface="sans-serif-medium"
                 app:np_textSize="31sp"
-                app:np_typeface="sans-serif"
                 app:np_wheelItemCount="5"
                 app:np_wrapSelectorWheel="true" />
 
-            <TextView
+            <org.fossify.commons.views.MyTextView
                 android:id="@+id/alarm_spinner_colon"
                 android:layout_width="28dp"
                 android:layout_height="match_parent"
-                android:fontFamily="sans-serif-medium"
                 android:gravity="center"
                 android:importantForAccessibility="no"
                 android:includeFontPadding="false"
@@ -105,15 +102,13 @@
                 app:np_max="59"
                 app:np_min="0"
                 app:np_selectedTextSize="44sp"
-                app:np_selectedTypeface="sans-serif-medium"
                 app:np_textSize="31sp"
-                app:np_typeface="sans-serif"
                 app:np_wheelItemCount="5"
                 app:np_wrapSelectorWheel="true" />
         </LinearLayout>
     </FrameLayout>
 
-    <TextView
+    <org.fossify.commons.views.MyTextView
         android:id="@+id/alarm_spinner_summary"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

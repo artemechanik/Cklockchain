@@ -1,6 +1,7 @@
 package org.fossify.clock.dialogs
 
 import android.graphics.Color
+import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.SystemClock
 import android.util.TypedValue
@@ -45,7 +46,12 @@ class AlarmTimeSpinnerDialog(
             alarmSpinnerSurface.background = rounded(ColorUtils.blendARGB(background, text, 0.035f), 22f)
             alarmSpinnerSelection.background = rounded(ColorUtils.blendARGB(background, primary, 0.16f), 16f)
 
+            val baseTypeface = alarmSpinnerHoursLabel.typeface
+            val selectedTypeface = Typeface.create(baseTypeface, Typeface.BOLD)
+            alarmSpinnerColon.typeface = selectedTypeface
             listOf(alarmSpinnerHours, alarmSpinnerMinutes).forEach { wheel ->
+                wheel.setTypeface(baseTypeface)
+                wheel.setSelectedTypeface(selectedTypeface)
                 wheel.textColor = wheelText
                 wheel.selectedTextColor = text
                 wheel.dividerColor = Color.TRANSPARENT

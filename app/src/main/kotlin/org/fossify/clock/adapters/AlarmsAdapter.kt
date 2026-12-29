@@ -136,6 +136,7 @@ class AlarmsAdapter(
         val isSelected = selectedKeys.contains(alarm.id)
         ItemAlarmBinding.bind(view).apply {
             alarmHolder.isSelected = isSelected
+            alarmHolder.background?.mutate()?.setTint(androidx.core.graphics.ColorUtils.blendARGB(backgroundColor, textColor, 0.24f))
             alarmDragHandle.beVisibleIf(selectedKeys.isNotEmpty())
             alarmDragHandle.applyColorFilter(textColor)
             alarmDragHandle.setOnTouchListener { _, event ->
@@ -149,7 +150,7 @@ class AlarmsAdapter(
                 showSeconds = false,
                 makeAmPmSmaller = true
             )
-            alarmTime.setTextColor(textColor)
+            alarmTime.setTextColor(if (alarm.isEnabled) textColor else androidx.core.graphics.ColorUtils.blendARGB(backgroundColor, textColor, 0.62f))
 
             alarmDays.text = getAlarmSelectedDaysString(alarm)
             alarmDays.setTextColor(textColor)
