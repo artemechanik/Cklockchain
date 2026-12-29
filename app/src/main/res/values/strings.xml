@@ -80,4 +80,8 @@
     <string name="alarm_spinner_hours">Hours</string>
     <string name="alarm_spinner_minutes">Minutes</string>
     <string name="alarm_spinner_next">%1$s · in %2$d h %3$d min</string>
+    <string name="ring_snooze">Snooze</string>
+    <string name="ring_snooze_for">Snooze for %1$d min</string>
+    <string name="ring_stop">Stop alarm</string>
+    <string name="ring_swipe_up">Swipe up to stop the alarm</string>
 </resources>

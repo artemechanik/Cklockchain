@@ -70,4 +70,8 @@
     <string name="alarm_spinner_hours">Години</string>
     <string name="alarm_spinner_minutes">Хвилини</string>
     <string name="alarm_spinner_next">%1$s · через %2$d год %3$d хв</string>
+    <string name="ring_snooze">Відкласти</string>
+    <string name="ring_snooze_for">Відкласти на %1$d хв</string>
+    <string name="ring_stop">Зупинити будильник</string>
+    <string name="ring_swipe_up">Проведіть угору, щоб зупинити будильник</string>
 </resources>

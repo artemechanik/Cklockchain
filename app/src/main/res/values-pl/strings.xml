@@ -59,4 +59,8 @@
     <string name="alarm_spinner_hours">Godziny</string>
     <string name="alarm_spinner_minutes">Minuty</string>
     <string name="alarm_spinner_next">%1$s · za %2$d godz. %3$d min</string>
+    <string name="ring_snooze">Odłóż</string>
+    <string name="ring_snooze_for">Odłóż na %1$d min</string>
+    <string name="ring_stop">Zatrzymaj alarm</string>
+    <string name="ring_swipe_up">Przesuń w górę, aby zatrzymać alarm</string>
 </resources>
