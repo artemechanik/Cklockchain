@@ -1,6 +1,5 @@
 package org.fossify.clock.fragments
 
-import android.app.TimePickerDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -10,6 +9,7 @@ import org.fossify.clock.activities.MainActivity
 import org.fossify.clock.activities.SimpleActivity
 import org.fossify.clock.adapters.AlarmsAdapter
 import org.fossify.clock.databinding.FragmentAlarmBinding
+import org.fossify.clock.dialogs.AlarmTimeSpinnerDialog
 import org.fossify.clock.dialogs.ChangeAlarmSortDialog
 import org.fossify.clock.dialogs.EditAlarmDialog
 import org.fossify.clock.extensions.alarmController
@@ -186,31 +186,31 @@ enableShiftChain(shift)
         }
         val wasActive = chain.size >= 6 && chain.all { it.isEnabled } &&
             chain.map { it.timeInMinutes }.toSet() == oldTimes
-        TimePickerDialog(
-            requireContext(),
-            { _, hourOfDay, minute ->
-                val starts = requireContext().config.shiftChainStartMinutes.toMutableList()
-                starts[shift - 1] = hourOfDay * 60 + minute
-                requireContext().config.shiftChainStartMinutes = starts
-                updateShiftChainButtonTexts()
-                if (wasActive) {
-                    // Move the live chain to the new times right away.
-                    enableShiftChain(shift, forceEnable = true)
-                } else {
-                    setupAlarms()
-                }
-                activity?.toast(
-                    getString(
-                        org.fossify.clock.R.string.shift_chain_start_saved,
-                        shift,
-                        formatMinutes(starts[shift - 1])
-                    )
+        val safeActivity = activity as? SimpleActivity ?: return
+        AlarmTimeSpinnerDialog(
+            activity = safeActivity,
+            initialMinutes = start,
+            use24HourFormat = true,
+            showNextOccurrence = false,
+        ) { hourOfDay, minute ->
+            val starts = requireContext().config.shiftChainStartMinutes.toMutableList()
+            starts[shift - 1] = hourOfDay * 60 + minute
+            requireContext().config.shiftChainStartMinutes = starts
+            updateShiftChainButtonTexts()
+            if (wasActive) {
+                // Move the live chain to the new times right away.
+                enableShiftChain(shift, forceEnable = true)
+            } else {
+                setupAlarms()
+            }
+            activity?.toast(
+                getString(
+                    org.fossify.clock.R.string.shift_chain_start_saved,
+                    shift,
+                    formatMinutes(starts[shift - 1])
                 )
-            },
-            start / 60,
-            start % 60,
-            true
-        ).show()
+            )
+        }
     }
 
     private fun enableShiftChain(shift: Int, forceEnable: Boolean = false) {

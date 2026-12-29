@@ -55,4 +55,8 @@
     <string name="missed_alarm">Pominięty alarm</string>
     <string name="replaced_by_another_alarm">Zastąpiony innym alarmem</string>
     <string name="alarm_timed_out">Alarm wygasł</string>
+    <string name="alarm_spinner_title">Ustaw godzinę</string>
+    <string name="alarm_spinner_hours">Godziny</string>
+    <string name="alarm_spinner_minutes">Minuty</string>
+    <string name="alarm_spinner_next">%1$s · za %2$d godz. %3$d min</string>
 </resources>

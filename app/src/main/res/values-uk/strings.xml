@@ -66,4 +66,8 @@
     <string name="shift_chain_tomorrow_off">Завтра: вихідний</string>
     <string name="shift_chain_skip_tomorrow">Пропустити завтра</string>
     <string name="shift_chain_skipped">Завтра пропущено</string>
+    <string name="alarm_spinner_title">Встановити час</string>
+    <string name="alarm_spinner_hours">Години</string>
+    <string name="alarm_spinner_minutes">Хвилини</string>
+    <string name="alarm_spinner_next">%1$s · через %2$d год %3$d хв</string>
 </resources>

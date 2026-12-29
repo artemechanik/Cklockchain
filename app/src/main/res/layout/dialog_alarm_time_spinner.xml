@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingBottom="6dp">
+
+        <TextView
+            android:id="@+id/alarm_spinner_hours_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/alarm_spinner_hours"
+            android:textSize="13sp" />
+
+        <Space
+            android:layout_width="28dp"
+            android:layout_height="1dp" />
+
+        <TextView
+            android:id="@+id/alarm_spinner_minutes_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/alarm_spinner_minutes"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/alarm_spinner_surface"
+        android:layout_width="match_parent"
+        android:layout_height="250dp"
+        android:layoutDirection="ltr">
+
+        <View
+            android:id="@+id/alarm_spinner_selection"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_gravity="center"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="6dp"
+            android:importantForAccessibility="no" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <com.shawnlin.numberpicker.NumberPicker
+                android:id="@+id/alarm_spinner_hours"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                app:np_accessibilityDescriptionEnabled="false"
+                app:np_dividerThickness="0dp"
+                app:np_fadingEdgeEnabled="true"
+                app:np_fadingEdgeStrength="0.85"
+                app:np_formatter="%02d"
+                app:np_height="250dp"
+                app:np_max="23"
+                app:np_min="0"
+                app:np_selectedTextSize="44sp"
+                app:np_selectedTypeface="sans-serif-medium"
+                app:np_textSize="31sp"
+                app:np_typeface="sans-serif"
+                app:np_wheelItemCount="5"
+                app:np_wrapSelectorWheel="true" />
+
+            <TextView
+                android:id="@+id/alarm_spinner_colon"
+                android:layout_width="28dp"
+                android:layout_height="match_parent"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:includeFontPadding="false"
+                android:text=":"
+                android:textSize="40sp" />
+
+            <com.shawnlin.numberpicker.NumberPicker
+                android:id="@+id/alarm_spinner_minutes"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                app:np_accessibilityDescriptionEnabled="false"
+                app:np_dividerThickness="0dp"
+                app:np_fadingEdgeEnabled="true"
+                app:np_fadingEdgeStrength="0.85"
+                app:np_formatter="%02d"
+                app:np_height="250dp"
+                app:np_max="59"
+                app:np_min="0"
+                app:np_selectedTextSize="44sp"
+                app:np_selectedTypeface="sans-serif-medium"
+                app:np_textSize="31sp"
+                app:np_typeface="sans-serif"
+                app:np_wheelItemCount="5"
+                app:np_wrapSelectorWheel="true" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/alarm_spinner_summary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingTop="16dp"
+        android:paddingBottom="4dp"
+        android:textSize="13sp" />
+</LinearLayout>

@@ -76,4 +76,8 @@
     <string name="shift_chain_tomorrow_off">Tomorrow: day off</string>
     <string name="shift_chain_skip_tomorrow">Skip tomorrow</string>
     <string name="shift_chain_skipped">Tomorrow skipped</string>
+    <string name="alarm_spinner_title">Set time</string>
+    <string name="alarm_spinner_hours">Hours</string>
+    <string name="alarm_spinner_minutes">Minutes</string>
+    <string name="alarm_spinner_next">%1$s · in %2$d h %3$d min</string>
 </resources>
