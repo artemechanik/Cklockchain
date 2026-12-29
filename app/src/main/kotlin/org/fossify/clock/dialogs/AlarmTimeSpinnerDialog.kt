@@ -68,9 +68,12 @@ class AlarmTimeSpinnerDialog(
                 wheel.selectedTextColor = text
                 wheel.dividerColor = Color.TRANSPARENT
                 wheel.setWrapSelectorWheel(true)
-                // Library default is 8; a divisor of 6 permits a gentler, longer fling.
-                wheel.setMaxFlingVelocityCoefficient(6)
             }
+
+            // Smaller divisors allow a higher fling velocity. Keep hours precise
+            // while letting a fast swipe travel farther on the 60-minute wheel.
+            alarmSpinnerHours.setMaxFlingVelocityCoefficient(5)
+            alarmSpinnerMinutes.setMaxFlingVelocityCoefficient(3)
 
             // Keep the 24-hour value internally in both display formats.
             // In 12-hour mode AM/PM is part of the hour wheel, so a third wheel isn't needed.
