@@ -65,4 +65,9 @@
     <string name="ring_swipe_up">Przesuń w górę, aby zatrzymać alarm</string>
     <string name="clock_world_time">Czas na świecie</string>
     <string name="clock_add_city">Dodaj miasto</string>
+    <string name="clock_search_city">Szukaj miasta</string>
+    <string name="clock_no_cities">Nie znaleziono miast</string>
+    <string name="clock_city_kyiv">Kijów</string>
+    <string name="clock_city_warsaw">Warszawa</string>
+    <string name="clock_city_greenwich">Czas Greenwich</string>
 </resources>

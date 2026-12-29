@@ -76,4 +76,9 @@
     <string name="ring_swipe_up">Проведіть угору, щоб зупинити будильник</string>
     <string name="clock_world_time">Світовий час</string>
     <string name="clock_add_city">Додати місто</string>
+    <string name="clock_search_city">Пошук міста</string>
+    <string name="clock_no_cities">Міст не знайдено</string>
+    <string name="clock_city_kyiv">Київ</string>
+    <string name="clock_city_warsaw">Варшава</string>
+    <string name="clock_city_greenwich">Час за Гринвічем</string>
 </resources>

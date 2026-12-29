@@ -11,7 +11,8 @@ import org.fossify.clock.activities.SimpleActivity
 import org.fossify.clock.databinding.ItemTimeZoneBinding
 import org.fossify.clock.extensions.config
 import org.fossify.clock.extensions.getFormattedDate
-import org.fossify.clock.extensions.getFormattedTime
+import org.fossify.clock.helpers.androidTimeZone
+import org.fossify.clock.helpers.currentLocalTime
 import org.fossify.clock.models.MyTimeZone
 import org.fossify.commons.adapters.MyRecyclerViewAdapter
 import org.fossify.commons.extensions.beGone
@@ -19,8 +20,6 @@ import org.fossify.commons.extensions.beVisible
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.views.MyRecyclerView
 import java.util.Calendar
-import java.util.Date
-import java.util.TimeZone
 
 class TimeZonesAdapter(activity: SimpleActivity, var timeZones: ArrayList<MyTimeZone>, recyclerView: MyRecyclerView, itemClick: (Any) -> Unit) :
     MyRecyclerViewAdapter(activity, recyclerView, itemClick) {
@@ -103,15 +102,9 @@ class TimeZonesAdapter(activity: SimpleActivity, var timeZones: ArrayList<MyTime
     private fun getSelectedItems() = timeZones.filter { selectedKeys.contains(it.id) } as ArrayList<MyTimeZone>
 
     private fun setupView(view: View, timeZone: MyTimeZone) {
-        val currTimeZone = TimeZone.getTimeZone(timeZone.zoneName)
-        val calendar = Calendar.getInstance(currTimeZone)
-        var offset = calendar.timeZone.rawOffset
-        val isDaylightSavingActive = currTimeZone.inDaylightTime(Date())
-        if (isDaylightSavingActive) {
-            offset += currTimeZone.dstSavings
-        }
-        val passedSeconds = ((calendar.timeInMillis + offset) / 1000).toInt()
-        val formattedTime = activity.getFormattedTime(passedSeconds, false, false)
+        val now = System.currentTimeMillis()
+        val calendar = Calendar.getInstance(timeZone.androidTimeZone()).apply { timeInMillis = now }
+        val formattedTime = timeZone.currentLocalTime(activity, now)
         val formattedDate = activity.getFormattedDate(calendar)
 
         val isSelected = selectedKeys.contains(timeZone.id)

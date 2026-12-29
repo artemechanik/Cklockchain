@@ -1,16 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/select_time_zones_holder"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:focusableInTouchMode="true"
+    android:orientation="vertical">
 
-    <org.fossify.commons.views.MyRecyclerView
-        android:id="@+id/select_time_zones_list"
+    <org.fossify.commons.views.MyTextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:clipToPadding="false"
-        android:scrollbars="vertical"
-        app:layoutManager="org.fossify.commons.views.MyLinearLayoutManager" />
+        android:layout_marginHorizontal="@dimen/activity_margin"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        android:hint="@string/clock_search_city"
+        app:endIconMode="clear_text">
 
-</RelativeLayout>
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/select_time_zones_search"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="text"
+            android:imeOptions="actionDone"
+            android:maxLines="1"
+            android:singleLine="true"
+            android:textSize="@dimen/normal_text_size" />
+
+    </org.fossify.commons.views.MyTextInputLayout>
+
+    <FrameLayout
+        android:id="@+id/select_time_zones_content"
+        android:layout_width="match_parent"
+        android:layout_height="320dp">
+
+        <org.fossify.commons.views.MyRecyclerView
+            android:id="@+id/select_time_zones_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:scrollbars="vertical"
+            app:layoutManager="org.fossify.commons.views.MyLinearLayoutManager" />
+
+        <org.fossify.commons.views.MyTextView
+            android:id="@+id/select_time_zones_empty"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:padding="@dimen/activity_margin"
+            android:text="@string/clock_no_cities"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>

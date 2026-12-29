@@ -86,4 +86,9 @@
     <string name="ring_swipe_up">Swipe up to stop the alarm</string>
     <string name="clock_world_time">World time</string>
     <string name="clock_add_city">Add city</string>
+    <string name="clock_search_city">Search cities</string>
+    <string name="clock_no_cities">No cities found</string>
+    <string name="clock_city_kyiv">Kyiv</string>
+    <string name="clock_city_warsaw">Warsaw</string>
+    <string name="clock_city_greenwich">Greenwich Mean Time</string>
 </resources>
