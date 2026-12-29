@@ -4,6 +4,8 @@ import android.view.Menu
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
+import androidx.core.graphics.ColorUtils
+import org.fossify.clock.R
 import org.fossify.clock.activities.SimpleActivity
 import org.fossify.clock.databinding.ItemLapBinding
 import org.fossify.clock.extensions.formatStopwatchTime
@@ -67,7 +69,8 @@ class StopwatchAdapter(
 
     private fun setupView(view: View, lap: Lap) {
         ItemLapBinding.bind(view).apply {
-            lapOrder.text = if (lap.isLive()) currentList.size.toString() else lap.id.toString()
+            lapOrder.text = activity.getString(R.string.clock_lap_number, if (lap.isLive()) currentList.size else lap.id)
+            lapDivider.setBackgroundColor(ColorUtils.setAlphaComponent(textColor, 55))
             lapOrder.setTextColor(textColor)
             lapOrder.setOnClickListener {
                 onItemClick(SORT_BY_LAP)

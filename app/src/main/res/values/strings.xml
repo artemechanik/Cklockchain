@@ -91,4 +91,11 @@
     <string name="clock_city_kyiv">Kyiv</string>
     <string name="clock_city_warsaw">Warsaw</string>
     <string name="clock_city_greenwich">Greenwich Mean Time</string>
+    <string name="clock_lap_column">Lap</string>
+    <string name="clock_lap_duration">Lap time</string>
+    <string name="clock_lap_total">Total</string>
+    <string name="clock_lap_number">Lap %1$d</string>
+    <string name="clock_stopwatch_reset">Reset stopwatch</string>
+    <string name="clock_stopwatch_pause">Pause stopwatch</string>
+    <string name="clock_stopwatch_resume">Resume stopwatch</string>
 </resources>

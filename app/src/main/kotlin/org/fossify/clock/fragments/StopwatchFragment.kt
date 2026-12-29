@@ -2,6 +2,9 @@ package org.fossify.clock.fragments
 
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.content.res.Configuration
+import androidx.core.graphics.ColorUtils
 import android.graphics.Matrix
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -55,6 +58,12 @@ class StopwatchFragment : Fragment() {
         val sorting = requireContext().config.stopwatchLapsSort
         Lap.sorting = sorting
         binding = FragmentStopwatchBinding.inflate(inflater, container, false).apply {
+            stopwatchFragment.addOnLayoutChangeListener { _, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom ->
+                if (right - left != oldRight - oldLeft || bottom - top != oldBottom - oldTop) {
+                    resizeDial(right - left, bottom - top)
+                }
+            }
+
             stopwatchTime.setOnClickListener {
                 togglePlayPause()
             }
@@ -67,17 +76,14 @@ class StopwatchFragment : Fragment() {
                 resetStopwatch()
             }
 
-            stopwatchSortingIndicator1.setOnClickListener {
-                changeSorting(SORT_BY_LAP)
-            }
+            stopwatchSortingIndicator1.setOnClickListener { changeSorting(SORT_BY_LAP) }
+            stopwatchSortingLabel1.setOnClickListener { changeSorting(SORT_BY_LAP) }
 
-            stopwatchSortingIndicator2.setOnClickListener {
-                changeSorting(SORT_BY_LAP_TIME)
-            }
+            stopwatchSortingIndicator2.setOnClickListener { changeSorting(SORT_BY_LAP_TIME) }
+            stopwatchSortingLabel2.setOnClickListener { changeSorting(SORT_BY_LAP_TIME) }
 
-            stopwatchSortingIndicator3.setOnClickListener {
-                changeSorting(SORT_BY_TOTAL_TIME)
-            }
+            stopwatchSortingIndicator3.setOnClickListener { changeSorting(SORT_BY_TOTAL_TIME) }
+            stopwatchSortingLabel3.setOnClickListener { changeSorting(SORT_BY_TOTAL_TIME) }
 
             stopwatchLap.setOnClickListener {
                 setShowLaps(true)
@@ -129,7 +135,17 @@ class StopwatchFragment : Fragment() {
         val properTextColor = requireContext().getProperTextColor()
         binding.apply {
             requireContext().updateTextColors(stopwatchFragment)
+            stopwatchFragment.setBackgroundColor(requireContext().getProperBackgroundColor())
             stopwatchTime.setTextColor(properTextColor)
+            stopwatchDialScale.setPalette(properTextColor, properPrimaryColor)
+            val dp = resources.displayMetrics.density
+            listOf(stopwatchReset, stopwatchLap).forEach { button ->
+                button.background = GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL
+                    setColor(Color.TRANSPARENT)
+                    setStroke((1.5f * dp).toInt().coerceAtLeast(1), ColorUtils.setAlphaComponent(properTextColor, 150))
+                }
+            }
             stopwatchPlayPause.background = resources.getColoredDrawableWithColor(
                 drawableId = R.drawable.circle_background_filled,
                 color = properPrimaryColor
@@ -153,12 +169,17 @@ class StopwatchFragment : Fragment() {
                 org.fossify.commons.R.drawable.ic_play_vector
             }
 
-        val iconColor =
-            if (requireContext().getProperPrimaryColor() == Color.WHITE) {
-                Color.BLACK
-            } else {
-                Color.WHITE
-            }
+        val primary = ColorUtils.setAlphaComponent(requireContext().getProperPrimaryColor(), 255)
+        val iconColor = if (ColorUtils.calculateContrast(Color.WHITE, primary) >= ColorUtils.calculateContrast(Color.BLACK, primary)) {
+            Color.WHITE
+        } else {
+            Color.BLACK
+        }
+        binding.stopwatchPlayPause.contentDescription = getString(when (state) {
+            Stopwatch.State.RUNNING -> R.string.clock_stopwatch_pause
+            Stopwatch.State.PAUSED -> R.string.clock_stopwatch_resume
+            Stopwatch.State.STOPPED -> R.string.start_stopwatch
+        })
 
         binding.stopwatchPlayPause.setImageDrawable(
             resources.getColoredDrawableWithColor(
@@ -166,6 +187,29 @@ class StopwatchFragment : Fragment() {
                 color = iconColor
             )
         )
+    }
+
+    private fun resizeDial(width: Int, height: Int) {
+        if (width <= 0 || height <= 0) return
+        val dp = resources.displayMetrics.density
+        val landscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        val size = if (landscape) {
+            minOf(width * 0.39f, height * 0.90f, 308f * dp)
+        } else {
+            minOf(width * 0.78f, height * 0.52f, 308f * dp)
+        }.toInt().coerceAtLeast(1)
+        binding.stopwatchDial.layoutParams = binding.stopwatchDial.layoutParams.apply {
+            this.width = size
+            this.height = size
+        }
+        binding.stopwatchTime.layoutParams = binding.stopwatchTime.layoutParams.apply {
+            this.width = (size * 0.77f).toInt()
+        }
+    }
+
+    private fun Long.dialTime(precise: Boolean): String {
+        val formatted = formatStopwatchTime(precise)
+        return if (this < 60000L) "00:" + formatted.padStart(if (precise) 6 else 4, '0') else formatted
     }
 
     private fun togglePlayPause() {
@@ -190,7 +234,8 @@ class StopwatchFragment : Fragment() {
         binding.apply {
             stopwatchReset.beGone()
             stopwatchLap.beGone()
-            stopwatchTime.text = 0L.formatStopwatchTime(false)
+            stopwatchTime.text = 0L.dialTime(false)
+            stopwatchDialScale.setElapsedTime(0L)
             setShowLaps(false)
         }
     }
@@ -274,7 +319,8 @@ class StopwatchFragment : Fragment() {
 
     private val updateListener = object : Stopwatch.UpdateListener {
         override fun onUpdate(totalTime: Long, lapTime: Long, useLongerMSFormat: Boolean) {
-            binding.stopwatchTime.text = totalTime.formatStopwatchTime(useLongerMSFormat)
+            binding.stopwatchTime.text = totalTime.dialTime(useLongerMSFormat)
+            binding.stopwatchDialScale.setElapsedTime(totalTime)
             latestLapTime = lapTime
             latestTotalTime = totalTime
             // We just update the list everytime for simplicity.

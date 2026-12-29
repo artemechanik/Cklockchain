@@ -81,4 +81,11 @@
     <string name="clock_city_kyiv">Київ</string>
     <string name="clock_city_warsaw">Варшава</string>
     <string name="clock_city_greenwich">Час за Гринвічем</string>
+    <string name="clock_lap_column">Коло</string>
+    <string name="clock_lap_duration">Час кола</string>
+    <string name="clock_lap_total">Загалом</string>
+    <string name="clock_lap_number">Коло %1$d</string>
+    <string name="clock_stopwatch_reset">Скинути секундомір</string>
+    <string name="clock_stopwatch_pause">Призупинити секундомір</string>
+    <string name="clock_stopwatch_resume">Продовжити секундомір</string>
 </resources>

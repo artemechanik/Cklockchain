@@ -333,13 +333,15 @@ class MainActivity : SimpleActivity() {
     private fun updateAlarmChrome(position: Int) {
         val alarmTab = position == TAB_ALARM_INDEX
         val clockTab = position == TAB_CLOCK_INDEX
+        val stopwatchTab = position == TAB_STOPWATCH_INDEX
         binding.mainToolbar.title = when {
             alarmTab -> getString(R.string.chain_alarms_title)
             clockTab -> getString(R.string.clock)
+            stopwatchTab -> getString(R.string.stopwatch)
             else -> ""
         }
         binding.mainToolbar.setTitleTextColor(getProperTextColor())
-        binding.mainTabsHolder.setBackgroundColor(if (alarmTab || clockTab) getProperBackgroundColor() else getBottomNavigationBackgroundColor())
+        binding.mainTabsHolder.setBackgroundColor(if (alarmTab || clockTab || stopwatchTab) getProperBackgroundColor() else getBottomNavigationBackgroundColor())
     }
 
     private fun getInactiveTabIndexes(activeIndex: Int): List<Int> {

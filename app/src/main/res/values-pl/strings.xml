@@ -70,4 +70,11 @@
     <string name="clock_city_kyiv">Kijów</string>
     <string name="clock_city_warsaw">Warszawa</string>
     <string name="clock_city_greenwich">Czas Greenwich</string>
+    <string name="clock_lap_column">Okrążenie</string>
+    <string name="clock_lap_duration">Czas okrążenia</string>
+    <string name="clock_lap_total">Łącznie</string>
+    <string name="clock_lap_number">Okrążenie %1$d</string>
+    <string name="clock_stopwatch_reset">Zresetuj stoper</string>
+    <string name="clock_stopwatch_pause">Wstrzymaj stoper</string>
+    <string name="clock_stopwatch_resume">Wznów stoper</string>
 </resources>
