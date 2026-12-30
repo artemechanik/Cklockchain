@@ -1,30 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/timer_frame"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?selectableItemBackground"
+    android:layout_marginHorizontal="12dp"
+    android:layout_marginVertical="5dp"
+    android:orientation="vertical"
     android:clickable="true"
     android:focusable="true"
-    android:foreground="@drawable/selector"
-    android:paddingHorizontal="@dimen/activity_margin"
-    android:paddingVertical="@dimen/normal_margin">
+    android:foreground="@drawable/selector">
 
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/timer_compact"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp">
     <org.fossify.clock.views.AutoFitTextView
         android:id="@+id/timer_time"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:autoSizeMaxTextSize="@dimen/timer_text_size"
-        android:autoSizeMinTextSize="@dimen/extra_big_text_size"
+        android:autoSizeMaxTextSize="36sp"
+        android:autoSizeMinTextSize="18sp"
         android:autoSizeStepGranularity="2sp"
         android:autoSizeTextType="uniform"
         android:fontFeatureSettings="tnum"
         android:gravity="center_vertical"
         android:includeFontPadding="false"
         android:maxLines="1"
-        android:textSize="@dimen/timer_text_size"
+        android:textSize="36sp"
         app:layout_constraintBottom_toTopOf="@id/timer_label"
         app:layout_constraintEnd_toStartOf="@id/timer_reset"
         app:layout_constraintStart_toStartOf="parent"
@@ -88,4 +94,41 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:visibility="visible" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <LinearLayout android:id="@+id/timer_expanded"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+        android:gravity="center" android:padding="12dp" android:visibility="gone">
+
+        <org.fossify.commons.views.MyTextView android:id="@+id/timer_active_label"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"
+            android:maxLines="1" android:ellipsize="end" android:textSize="16sp" android:visibility="gone" />
+
+        <FrameLayout android:layout_width="match_parent" android:layout_height="238dp">
+            <org.fossify.clock.views.TimerRingView android:id="@+id/timer_ring"
+                android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" />
+            <LinearLayout android:layout_width="176dp" android:layout_height="wrap_content"
+                android:layout_gravity="center" android:gravity="center" android:orientation="vertical">
+                <org.fossify.clock.views.AutoFitTextView android:id="@+id/timer_active_time"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:fontFeatureSettings="tnum" android:gravity="center" android:includeFontPadding="false" android:maxLines="1"
+                    android:autoSizeTextType="uniform" android:autoSizeMinTextSize="14sp" android:autoSizeMaxTextSize="42sp"
+                    android:autoSizeStepGranularity="1sp" android:textSize="42sp" tools:text="04:32" />
+                <org.fossify.commons.views.MyTextView android:id="@+id/timer_initial_time"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center" android:textSize="17sp" android:fontFeatureSettings="tnum" tools:text="05:00" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:gravity="center" android:orientation="horizontal" android:paddingTop="4dp">
+            <ImageView android:id="@+id/timer_active_play_pause" android:layout_width="56dp" android:layout_height="56dp"
+                android:padding="14dp" android:src="@drawable/ic_play_vector" android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/clock_timer_start" />
+            <ImageView android:id="@+id/timer_active_reset" android:layout_width="56dp" android:layout_height="56dp"
+                android:layout_marginStart="18dp" android:padding="14dp" android:src="@drawable/ic_restart_alt_vector"
+                android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="@string/clock_timer_reset" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

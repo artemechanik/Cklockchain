@@ -1,6 +1,9 @@
 package org.fossify.clock.adapters
 
 import android.annotation.SuppressLint
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import androidx.core.graphics.ColorUtils
 import android.view.Menu
 import android.view.MotionEvent
 import android.view.View
@@ -26,9 +29,10 @@ import org.fossify.commons.adapters.MyRecyclerViewListAdapter
 import org.fossify.commons.dialogs.PermissionRequiredDialog
 import org.fossify.commons.extensions.adjustAlpha
 import org.fossify.commons.extensions.applyColorFilter
-import org.fossify.commons.extensions.beInvisibleIf
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getColoredDrawableWithColor
+import org.fossify.commons.extensions.getProperBackgroundColor
+import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getFormattedDuration
 import org.fossify.commons.extensions.move
 import org.fossify.commons.extensions.openNotificationSettings
@@ -170,6 +174,17 @@ class TimerAdapter(
         ItemTimerBinding.bind(view).apply {
             val isSelected = selectedKeys.contains(timer.id)
             timerFrame.isSelected = isSelected
+            val background = simpleActivity.getProperBackgroundColor()
+            val primary = ColorUtils.setAlphaComponent(simpleActivity.getProperPrimaryColor(), 255)
+            val density = simpleActivity.resources.displayMetrics.density
+            timerFrame.background = GradientDrawable().apply {
+                cornerRadius = 14f * density
+                setColor(ColorUtils.blendARGB(background, textColor, if (isSelected) 0.14f else 0.07f))
+                setStroke(density.toInt().coerceAtLeast(1), ColorUtils.blendARGB(background, textColor, 0.22f))
+            }
+            val expanded = timer.state !is Idle && selectedKeys.isEmpty()
+            timerCompact.beVisibleIf(!expanded)
+            timerExpanded.beVisibleIf(expanded)
             timerDragHandle.beVisibleIf(selectedKeys.isNotEmpty())
             timerDragHandle.applyColorFilter(textColor)
             timerDragHandle.setOnTouchListener { _, event ->
@@ -204,7 +219,41 @@ class TimerAdapter(
 
             val state = timer.state
             val resetPossible = state is Running || state is Paused || state is Finished
-            timerReset.beInvisibleIf(!resetPossible)
+            timerReset.beVisibleIf(resetPossible)
+            val actionDescription = simpleActivity.getString(when (state) {
+                is Running -> R.string.clock_timer_pause
+                is Paused -> R.string.clock_timer_resume
+                else -> R.string.clock_timer_start
+            })
+            timerPlayPause.contentDescription = actionDescription
+            timerReset.contentDescription = simpleActivity.getString(R.string.clock_timer_reset)
+            if (expanded) {
+                val remaining = when (state) {
+                    is Running -> state.tick
+                    is Paused -> state.tick
+                    else -> 0L
+                }
+                timerRing.update(textColor, primary, remaining, timer.seconds.secondsToMillis)
+                timerActiveTime.text = timerTime.text
+                timerActiveTime.setTextColor(textColor)
+                timerInitialTime.text = timer.seconds.getFormattedDuration()
+                timerInitialTime.setTextColor(ColorUtils.blendARGB(background, textColor, 0.70f))
+                timerActiveLabel.text = timer.label
+                timerActiveLabel.setTextColor(textColor)
+                timerActiveLabel.beVisibleIf(timer.label.isNotEmpty())
+                timerActiveReset.applyColorFilter(textColor)
+                timerActiveReset.setOnClickListener { resetTimer(timer) }
+                timerActivePlayPause.background = simpleActivity.resources.getColoredDrawableWithColor(
+                    drawableId = R.drawable.circle_background_filled, color = primary
+                )
+                val contrast = if (ColorUtils.calculateContrast(Color.WHITE, primary) >= ColorUtils.calculateContrast(Color.BLACK, primary)) Color.WHITE else Color.BLACK
+                timerActivePlayPause.setImageDrawable(simpleActivity.resources.getColoredDrawableWithColor(
+                    drawableId = if (state is Running) org.fossify.commons.R.drawable.ic_pause_vector else org.fossify.commons.R.drawable.ic_play_vector,
+                    color = contrast
+                ))
+                timerActivePlayPause.contentDescription = actionDescription
+                timerActivePlayPause.setOnClickListener { toggleTimer(timer) }
+            }
             timerPlayPause.setImageDrawable(
                 simpleActivity.resources.getColoredDrawableWithColor(
                     drawableId = if (state is Running) {

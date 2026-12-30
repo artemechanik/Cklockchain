@@ -98,4 +98,11 @@
     <string name="clock_stopwatch_reset">Reset stopwatch</string>
     <string name="clock_stopwatch_pause">Pause stopwatch</string>
     <string name="clock_stopwatch_resume">Resume stopwatch</string>
+    <string name="clock_timers_title">Timers</string>
+    <string name="clock_timer_duration_title">Set duration</string>
+    <string name="clock_spinner_seconds">Seconds</string>
+    <string name="clock_timer_start">Start timer</string>
+    <string name="clock_timer_pause">Pause timer</string>
+    <string name="clock_timer_resume">Resume timer</string>
+    <string name="clock_timer_reset">Reset timer</string>
 </resources>

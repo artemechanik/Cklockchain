@@ -77,4 +77,11 @@
     <string name="clock_stopwatch_reset">Zresetuj stoper</string>
     <string name="clock_stopwatch_pause">Wstrzymaj stoper</string>
     <string name="clock_stopwatch_resume">Wznów stoper</string>
+    <string name="clock_timers_title">Minutniki</string>
+    <string name="clock_timer_duration_title">Ustaw czas trwania</string>
+    <string name="clock_spinner_seconds">Sekundy</string>
+    <string name="clock_timer_start">Uruchom minutnik</string>
+    <string name="clock_timer_pause">Wstrzymaj minutnik</string>
+    <string name="clock_timer_resume">Wznów minutnik</string>
+    <string name="clock_timer_reset">Zresetuj minutnik</string>
 </resources>

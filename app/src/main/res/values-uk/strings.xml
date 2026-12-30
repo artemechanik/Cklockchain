@@ -88,4 +88,11 @@
     <string name="clock_stopwatch_reset">Скинути секундомір</string>
     <string name="clock_stopwatch_pause">Призупинити секундомір</string>
     <string name="clock_stopwatch_resume">Продовжити секундомір</string>
+    <string name="clock_timers_title">Таймери</string>
+    <string name="clock_timer_duration_title">Встановити тривалість</string>
+    <string name="clock_spinner_seconds">Секунди</string>
+    <string name="clock_timer_start">Запустити таймер</string>
+    <string name="clock_timer_pause">Призупинити таймер</string>
+    <string name="clock_timer_resume">Продовжити таймер</string>
+    <string name="clock_timer_reset">Скинути таймер</string>
 </resources>

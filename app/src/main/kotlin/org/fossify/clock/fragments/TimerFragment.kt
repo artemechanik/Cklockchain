@@ -1,6 +1,9 @@
 package org.fossify.clock.fragments
 
 import android.os.Bundle
+import android.graphics.Color
+import android.content.res.ColorStateList
+import androidx.core.graphics.ColorUtils
 import android.os.Handler
 import android.os.Looper
 import android.view.LayoutInflater
@@ -21,6 +24,7 @@ import org.fossify.clock.models.Timer
 import org.fossify.clock.models.TimerEvent
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getProperBackgroundColor
+import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.hideKeyboard
 import org.fossify.commons.extensions.updateTextColors
@@ -98,6 +102,10 @@ class TimerFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         requireContext().updateTextColors(binding.root)
+        val primary = ColorUtils.setAlphaComponent(requireContext().getProperPrimaryColor(), 255)
+        binding.timerFragment.setBackgroundColor(requireContext().getProperBackgroundColor())
+        binding.timerAdd.backgroundTintList = ColorStateList.valueOf(primary)
+        binding.timerAdd.setColorFilter(if (ColorUtils.calculateContrast(Color.WHITE, primary) >= ColorUtils.calculateContrast(Color.BLACK, primary)) Color.WHITE else Color.BLACK)
         initOrUpdateAdapter()
         refreshTimers()
     }
