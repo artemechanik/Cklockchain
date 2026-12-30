@@ -248,6 +248,7 @@ class MainActivity : SimpleActivity() {
         binding.viewPager.onPageChangeListener {
             binding.mainTabsHolder.getTabAt(it)?.select()
             refreshMenuItems()
+            updateAlarmChrome(it)
         }
 
         val tabToOpen = intent.getIntExtra(OPEN_TAB, TAB_ALARM)
@@ -326,8 +327,23 @@ class MainActivity : SimpleActivity() {
         }
 
         binding.mainTabsHolder.getTabAt(binding.viewPager.currentItem)?.select()
-        val bottomBarColor = getBottomNavigationBackgroundColor()
-        binding.mainTabsHolder.setBackgroundColor(bottomBarColor)
+        updateAlarmChrome(binding.viewPager.currentItem)
+    }
+
+    private fun updateAlarmChrome(position: Int) {
+        val alarmTab = position == TAB_ALARM_INDEX
+        val clockTab = position == TAB_CLOCK_INDEX
+        val stopwatchTab = position == TAB_STOPWATCH_INDEX
+        val timerTab = position == TAB_TIMER_INDEX
+        binding.mainToolbar.title = when {
+            alarmTab -> getString(R.string.chain_alarms_title)
+            clockTab -> getString(R.string.clock)
+            stopwatchTab -> getString(R.string.stopwatch)
+            timerTab -> getString(R.string.clock_timers_title)
+            else -> ""
+        }
+        binding.mainToolbar.setTitleTextColor(getProperTextColor())
+        binding.mainTabsHolder.setBackgroundColor(if (alarmTab || clockTab || stopwatchTab || timerTab) getProperBackgroundColor() else getBottomNavigationBackgroundColor())
     }
 
     private fun getInactiveTabIndexes(activeIndex: Int): List<Int> {

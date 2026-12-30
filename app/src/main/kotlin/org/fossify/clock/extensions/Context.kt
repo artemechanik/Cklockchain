@@ -46,6 +46,7 @@ import org.fossify.clock.helpers.TOMORROW_BIT
 import org.fossify.clock.helpers.TimerHelper
 import org.fossify.clock.helpers.UPCOMING_ALARM_INTENT_ID
 import org.fossify.clock.helpers.formatTime
+import org.fossify.clock.helpers.localizedCityName
 import org.fossify.clock.helpers.getAllTimeZones
 import org.fossify.clock.helpers.getDefaultTimeZoneTitle
 import org.fossify.clock.helpers.getTimeOfNextAlarm
@@ -133,7 +134,7 @@ fun Context.getAllTimeZonesModified(): ArrayList<MyTimeZone> {
         if (editedTitlesMap.keys.contains(it.id)) {
             it.title = editedTitlesMap[it.id]!!
         } else {
-            it.title = it.title.substring(it.title.indexOf(' ')).trim()
+            it.title = it.localizedCityName(this)
         }
     }
     return timeZones

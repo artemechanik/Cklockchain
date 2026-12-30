@@ -6,7 +6,9 @@ import org.fossify.clock.extensions.config
 import org.fossify.clock.extensions.getEditedTimeZonesMap
 import org.fossify.clock.extensions.getModifiedTimeZoneTitle
 import org.fossify.clock.helpers.EDITED_TIME_ZONE_SEPARATOR
-import org.fossify.clock.helpers.getDefaultTimeZoneTitle
+import org.fossify.clock.helpers.currentGmtOffset
+import org.fossify.clock.helpers.getAllTimeZones
+import org.fossify.clock.helpers.localizedCityName
 import org.fossify.clock.models.MyTimeZone
 import org.fossify.commons.extensions.getAlertDialogBuilder
 import org.fossify.commons.extensions.setupDialogStuff
@@ -18,7 +20,10 @@ class EditTimeZoneDialog(val activity: SimpleActivity, val myTimeZone: MyTimeZon
     init {
         val binding = DialogEditTimeZoneBinding.inflate(activity.layoutInflater).apply {
             editTimeZoneTitle.setText(activity.getModifiedTimeZoneTitle(myTimeZone.id))
-            editTimeZoneLabel.setText(getDefaultTimeZoneTitle(myTimeZone.id))
+            val defaultZone = getAllTimeZones().firstOrNull { it.id == myTimeZone.id }
+            editTimeZoneLabel.setText(defaultZone?.let {
+                "${it.localizedCityName(activity)} · ${it.currentGmtOffset(System.currentTimeMillis())}"
+            } ?: myTimeZone.title)
         }
 
         activity.getAlertDialogBuilder()

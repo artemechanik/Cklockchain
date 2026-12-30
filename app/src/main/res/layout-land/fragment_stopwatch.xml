@@ -4,138 +4,170 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/stopwatch_fragment"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:animateLayoutChanges="true">
+    android:layout_height="match_parent">
 
-    <org.fossify.clock.views.AutoFitTextView
-        android:id="@+id/stopwatch_time"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/medium_margin"
-        android:autoSizeMaxTextSize="@dimen/stopwatch_text_size"
-        android:autoSizeMinTextSize="@dimen/extra_big_text_size"
-        android:autoSizeStepGranularity="2sp"
-        android:autoSizeTextType="uniform"
-        android:background="?attr/selectableItemBackground"
-        android:fontFeatureSettings="tnum"
-        android:gravity="center_horizontal"
-        android:includeFontPadding="false"
-        android:maxLines="1"
-        android:padding="@dimen/small_margin"
-        android:textSize="@dimen/stopwatch_text_size"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/stopwatch_list"
+    <FrameLayout
+        android:id="@+id/stopwatch_dial"
+        android:layout_width="240dp"
+        android:layout_height="240dp"
+        android:layout_marginTop="8dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:text="01:30:00" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+        <org.fossify.clock.views.StopwatchDialView
+            android:id="@+id/stopwatch_dial_scale"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no" />
+
+        <org.fossify.clock.views.AutoFitTextView
+            android:id="@+id/stopwatch_time"
+            android:layout_width="184dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:autoSizeMaxTextSize="56sp"
+            android:autoSizeMinTextSize="12sp"
+            android:autoSizeStepGranularity="1sp"
+            android:autoSizeTextType="uniform"
+            android:fontFeatureSettings="tnum"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textSize="56sp"
+            tools:text="01:24.6" />
+    </FrameLayout>
+
+    <LinearLayout
         android:id="@+id/stopwatch_sorting_indicators_holder"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/small_margin"
-        android:paddingHorizontal="@dimen/big_margin"
-        android:visibility="invisible"
-        app:layout_constraintBottom_toTopOf="@id/stopwatch_list"
-        app:layout_constraintEnd_toEndOf="@id/stopwatch_list"
-        app:layout_constraintStart_toStartOf="@id/stopwatch_list"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:visibility="visible">
-
-        <ImageView
-            android:id="@+id/stopwatch_sorting_indicator_1"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:visibility="gone"
+        app:layout_constraintStart_toEndOf="@id/stopwatch_dial"
+        app:layout_constraintEnd_toStartOf="@id/stopwatch_play_pause"
+        app:layout_constraintTop_toTopOf="parent">
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/medium_margin"
-            android:visibility="invisible"
-            app:layout_constraintEnd_toStartOf="@+id/stopwatch_sorting_indicator_2"
-            app:layout_constraintHorizontal_chainStyle="packed"
-            app:layout_constraintHorizontal_weight="0.8"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <ImageView
-            android:id="@+id/stopwatch_sorting_indicator_2"
+            android:layout_weight="1.15"
+            android:gravity="start|center_vertical"
+            android:orientation="horizontal">
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/stopwatch_sorting_label_1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingVertical="8dp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:text="@string/clock_lap_column"
+                android:textSize="12sp" />
+            <ImageView
+                android:id="@+id/stopwatch_sorting_indicator_1"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:scaleType="centerInside"
+                android:visibility="invisible" />
+        </LinearLayout>
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/medium_margin"
-            android:visibility="invisible"
-            app:layout_constraintEnd_toStartOf="@+id/stopwatch_sorting_indicator_3"
-            app:layout_constraintHorizontal_weight="2.1"
-            app:layout_constraintStart_toEndOf="@+id/stopwatch_sorting_indicator_1"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <ImageView
-            android:id="@+id/stopwatch_sorting_indicator_3"
+            android:layout_weight="1.425"
+            android:gravity="end|center_vertical"
+            android:orientation="horizontal">
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/stopwatch_sorting_label_2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingVertical="8dp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:text="@string/clock_lap_duration"
+                android:textSize="12sp" />
+            <ImageView
+                android:id="@+id/stopwatch_sorting_indicator_2"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:scaleType="centerInside"
+                android:visibility="invisible" />
+        </LinearLayout>
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:visibility="invisible"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_weight="2.1"
-            app:layout_constraintStart_toEndOf="@+id/stopwatch_sorting_indicator_2"
-            app:layout_constraintTop_toTopOf="parent" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
+            android:layout_weight="1.425"
+            android:gravity="end|center_vertical"
+            android:orientation="horizontal">
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/stopwatch_sorting_label_3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingVertical="8dp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:text="@string/clock_lap_total"
+                android:textSize="12sp" />
+            <ImageView
+                android:id="@+id/stopwatch_sorting_indicator_3"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:scaleType="centerInside"
+                android:visibility="invisible" />
+        </LinearLayout>
+    </LinearLayout>
 
     <org.fossify.commons.views.MyRecyclerView
         android:id="@+id/stopwatch_list"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginEnd="@dimen/section_margin"
-        android:layout_marginBottom="@dimen/medium_margin"
+        android:layout_marginBottom="8dp"
         android:clipToPadding="false"
         android:overScrollMode="ifContentScrolls"
         android:scrollbars="vertical"
         android:visibility="gone"
         app:layoutManager="org.fossify.commons.views.MyLinearLayoutManager"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/stopwatch_sorting_indicators_holder"
+        app:layout_constraintStart_toEndOf="@id/stopwatch_dial"
         app:layout_constraintEnd_toStartOf="@id/stopwatch_play_pause"
-        app:layout_constraintStart_toEndOf="@id/stopwatch_time"
-        app:layout_constraintTop_toBottomOf="@+id/stopwatch_sorting_indicators_holder"
-        tools:itemCount="18"
-        tools:listitem="@layout/item_lap"
-        tools:visibility="visible" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        tools:listitem="@layout/item_lap" />
 
     <ImageView
         android:id="@+id/stopwatch_play_pause"
-        android:layout_width="@dimen/stopwatch_button_size"
-        android:layout_height="@dimen/stopwatch_button_size"
-        android:layout_marginEnd="@dimen/section_margin"
-        android:padding="@dimen/normal_margin"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_marginEnd="16dp"
+        android:contentDescription="@string/start_stopwatch"
+        android:foreground="?attr/selectableItemBackgroundBorderless"
+        android:padding="16dp"
         android:src="@drawable/ic_play_vector"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/stopwatch_list"
         app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView
-        android:id="@+id/stopwatch_reset"
-        android:layout_width="@dimen/stopwatch_button_small_size"
-        android:layout_height="@dimen/stopwatch_button_small_size"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        android:padding="@dimen/normal_margin"
-        android:src="@drawable/ic_restart_alt_vector"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="@id/stopwatch_play_pause"
-        app:layout_constraintStart_toStartOf="@id/stopwatch_play_pause"
-        app:layout_constraintTop_toBottomOf="@id/stopwatch_play_pause"
-        tools:visibility="visible" />
-
-    <ImageView
         android:id="@+id/stopwatch_lap"
-        android:layout_width="@dimen/stopwatch_button_small_size"
-        android:layout_height="@dimen/stopwatch_button_small_size"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="@string/lap"
-        android:padding="@dimen/normal_margin"
-        android:src="@drawable/ic_stopwatch_vector"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:contentDescription="@string/clock_lap_column"
+        android:foreground="?attr/selectableItemBackgroundBorderless"
+        android:padding="14dp"
+        android:src="@drawable/ic_clockchain_lap_flag"
         android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@id/stopwatch_play_pause"
         app:layout_constraintEnd_toEndOf="@id/stopwatch_play_pause"
-        app:layout_constraintStart_toStartOf="@id/stopwatch_play_pause"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:visibility="visible" />
+        app:layout_constraintStart_toStartOf="@id/stopwatch_play_pause" />
 
+    <ImageView
+        android:id="@+id/stopwatch_reset"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:contentDescription="@string/clock_stopwatch_reset"
+        android:foreground="?attr/selectableItemBackgroundBorderless"
+        android:padding="14dp"
+        android:src="@drawable/ic_restart_alt_vector"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/stopwatch_play_pause"
+        app:layout_constraintEnd_toEndOf="@id/stopwatch_play_pause"
+        app:layout_constraintStart_toStartOf="@id/stopwatch_play_pause" />
 </androidx.constraintlayout.widget.ConstraintLayout>
-

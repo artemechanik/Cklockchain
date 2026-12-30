@@ -4,57 +4,55 @@
     android:id="@+id/my_time_picker_holder"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:gravity="center"
-    android:padding="@dimen/activity_margin">
+    android:orientation="vertical"
+    android:paddingHorizontal="12dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="8dp">
 
-    <com.shawnlin.numberpicker.NumberPicker
-        android:id="@+id/my_time_picker_hours"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:np_fadingEdgeEnabled="false"
-        app:np_formatter="%02d"
-        app:np_max="23"
-        app:np_min="0"
-        app:np_selectedTextSize="@dimen/big_text_size"
-        app:np_textSize="@dimen/big_text_size" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:paddingBottom="6dp">
 
-    <org.fossify.commons.views.MyTextView
-        android:id="@+id/my_time_picker_colon_one"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:padding="@dimen/medium_margin"
-        android:text=":"
-        app:np_textSize="@dimen/big_text_size" />
+        <org.fossify.commons.views.MyTextView android:id="@+id/my_time_picker_hours_label"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:gravity="center" android:text="@string/alarm_spinner_hours" android:textSize="13sp" />
+<Space android:layout_width="16dp" android:layout_height="1dp" />
+        <org.fossify.commons.views.MyTextView android:id="@+id/my_time_picker_minutes_label"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:gravity="center" android:text="@string/alarm_spinner_minutes" android:textSize="13sp" />
+<Space android:layout_width="16dp" android:layout_height="1dp" />
+        <org.fossify.commons.views.MyTextView android:id="@+id/my_time_picker_seconds_label"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:gravity="center" android:text="@string/clock_spinner_seconds" android:textSize="13sp" />
+    </LinearLayout>
+    <FrameLayout android:id="@+id/my_time_picker_surface" android:layout_width="match_parent" android:layout_height="250dp" android:layoutDirection="ltr">
+        <View android:id="@+id/my_time_picker_selection" android:layout_width="match_parent" android:layout_height="54dp"
+            android:layout_gravity="center" android:layout_marginHorizontal="6dp" android:importantForAccessibility="no" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center">
 
-    <com.shawnlin.numberpicker.NumberPicker
-        android:id="@+id/my_time_picker_minutes"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:np_fadingEdgeEnabled="false"
-        app:np_formatter="%02d"
-        app:np_max="59"
-        app:np_min="0"
-        app:np_selectedTextSize="@dimen/big_text_size"
-        app:np_textSize="@dimen/big_text_size" />
-
-    <org.fossify.commons.views.MyTextView
-        android:id="@+id/my_time_picker_colon_two"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:padding="@dimen/medium_margin"
-        android:text=":"
-        app:np_textSize="@dimen/big_text_size" />
-
-    <com.shawnlin.numberpicker.NumberPicker
-        android:id="@+id/my_time_picker_seconds"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:np_fadingEdgeEnabled="false"
-        app:np_formatter="%02d"
-        app:np_max="59"
-        app:np_min="0"
-        app:np_selectedTextSize="@dimen/big_text_size"
-        app:np_textSize="@dimen/big_text_size" />
-
+            <com.shawnlin.numberpicker.NumberPicker android:id="@+id/my_time_picker_hours"
+                android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                app:np_accessibilityDescriptionEnabled="false" app:np_dividerThickness="0dp"
+                app:np_fadingEdgeEnabled="true" app:np_fadingEdgeStrength="0.85" app:np_formatter="%02d"
+                app:np_height="250dp" app:np_max="23" app:np_min="0"
+                app:np_selectedTextSize="36sp" app:np_textSize="27sp"
+                app:np_wheelItemCount="5" app:np_wrapSelectorWheel="true" />
+            <org.fossify.commons.views.MyTextView android:id="@+id/my_time_picker_colon_one"
+                android:layout_width="16dp" android:layout_height="match_parent" android:gravity="center" android:text=":" android:textSize="32sp" android:importantForAccessibility="no" />
+            <com.shawnlin.numberpicker.NumberPicker android:id="@+id/my_time_picker_minutes"
+                android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                app:np_accessibilityDescriptionEnabled="false" app:np_dividerThickness="0dp"
+                app:np_fadingEdgeEnabled="true" app:np_fadingEdgeStrength="0.85" app:np_formatter="%02d"
+                app:np_height="250dp" app:np_max="59" app:np_min="0"
+                app:np_selectedTextSize="36sp" app:np_textSize="27sp"
+                app:np_wheelItemCount="5" app:np_wrapSelectorWheel="true" />
+            <org.fossify.commons.views.MyTextView android:id="@+id/my_time_picker_colon_two"
+                android:layout_width="16dp" android:layout_height="match_parent" android:gravity="center" android:text=":" android:textSize="32sp" android:importantForAccessibility="no" />
+            <com.shawnlin.numberpicker.NumberPicker android:id="@+id/my_time_picker_seconds"
+                android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                app:np_accessibilityDescriptionEnabled="false" app:np_dividerThickness="0dp"
+                app:np_fadingEdgeEnabled="true" app:np_fadingEdgeStrength="0.85" app:np_formatter="%02d"
+                app:np_height="250dp" app:np_max="59" app:np_min="0"
+                app:np_selectedTextSize="36sp" app:np_textSize="27sp"
+                app:np_wheelItemCount="5" app:np_wrapSelectorWheel="true" />
+        </LinearLayout>
+    </FrameLayout>
 </LinearLayout>
